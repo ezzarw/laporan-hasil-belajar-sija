@@ -9,6 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" data-gz-fonts="inter noto-sans-sc jetbrains-mono" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+SC:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap">
 <!-- GZ:FONTS:END -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"
+  }
+}
+</script>
 <style>
   /* GZ:TOKENS:START · guizang-design v0.1.0 生成，不要手改；改设计请改 guizang-design 后运行 scripts/sync-skill.mjs */
 :root{
@@ -1069,38 +1077,38 @@
   .bar-row .bar-fill.ink{background:currentColor}
   .bar-row .bar-value{font-family:var(--sans);font-weight:700;font-size:max(min(16px,2.222vh),min(1.05vw,1.867vh));text-align:right;font-feature-settings:"tnum"}
 
-  /* ============ 导航 · Pacific Tactical Radar HUD ============ */
-  #nav{position:fixed;left:50%;bottom:2vh;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:6px 14px;background:rgba(243,238,224,.78);border:1px solid rgba(24,54,97,.22);border-radius:0;backdrop-filter:blur(8px);transition:background-color .3s ease,padding .3s ease,border-color .3s ease}
-  #nav .dot{width:7px;height:7px;background:rgba(18,26,36,.26);cursor:pointer;transition:all .25s ease;border:0;padding:0;border-radius:0;position:relative}
+  /* ============ 导航 · Ultra-Compact Bijou HUD (Laptop + TV safe) ============ */
+  #nav{position:fixed;left:50%;bottom:1.1vh;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:6px;padding:3px 8px;background:rgba(245,243,252,.84);border:1px solid rgba(110,91,244,.24);border-radius:0;backdrop-filter:blur(8px);transition:background-color .3s ease,padding .3s ease,border-color .3s ease}
+  #nav .dot{width:5px;height:5px;background:rgba(22,27,38,.26);cursor:pointer;transition:all .25s ease;border:0;padding:0;border-radius:0;position:relative}
   #nav .dot:hover{background:var(--brass)}
-  #nav .dot.active{background:var(--accent);width:22px;box-shadow:0 0 8px rgba(224,170,62,.35)}
-  #nav .dot.active::after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--brass-bright)}
-  body.dark-bg #nav{background:rgba(11,28,54,.72);border-color:rgba(224,170,62,.32)}
-  body.dark-bg #nav .dot{background:rgba(246,241,228,.3)}
+  #nav .dot.active{background:var(--accent);width:14px;box-shadow:0 0 6px rgba(138,91,244,.45)}
+  #nav .dot.active::after{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--brass-bright)}
+  body.dark-bg #nav{background:rgba(22,17,42,.80);border-color:rgba(138,91,244,.38)}
+  body.dark-bg #nav .dot{background:rgba(245,243,252,.3)}
   body.dark-bg #nav .dot:hover{background:var(--brass-bright)}
-  body.dark-bg #nav .dot.active{background:var(--brass-bright);box-shadow:0 0 10px rgba(224,170,62,.55)}
-  body.dark-bg #nav .dot.active::after{background:#f6f1e4}
-  body.accent-bg #nav{background:rgba(11,28,54,.72);border-color:rgba(224,170,62,.36)}
-  body.accent-bg #nav .dot{background:rgba(246,241,228,.32)}
-  body.accent-bg #nav .dot.active{background:var(--brass-bright)}
-  body.split-bg #nav{bottom:1.5vh;padding:7px 14px;background:rgba(243,238,224,.90);border:1px solid rgba(24,54,97,.26);border-radius:0;backdrop-filter:blur(8px)}
-  body.split-bg #nav .dot{background:rgba(18,26,36,.28)}
+  body.dark-bg #nav .dot.active{background:var(--accent-bright);box-shadow:0 0 8px rgba(138,91,244,.55)}
+  body.dark-bg #nav .dot.active::after{background:var(--brass-bright)}
+  body.accent-bg #nav{background:rgba(22,17,42,.80);border-color:rgba(138,91,244,.42)}
+  body.accent-bg #nav .dot{background:rgba(245,243,252,.32)}
+  body.accent-bg #nav .dot.active{background:var(--accent-bright)}
+  body.split-bg #nav{bottom:1vh;padding:3px 8px;background:rgba(245,243,252,.90);border:1px solid rgba(110,91,244,.28);border-radius:0;backdrop-filter:blur(8px)}
+  body.split-bg #nav .dot{background:rgba(22,27,38,.28)}
   body.split-bg #nav .dot:hover{background:var(--brass)}
   body.split-bg #nav .dot.active{background:var(--accent)}
 
-  #hint{position:fixed;bottom:2.2vh;right:2.4vw;z-index:30;display:flex;align-items:center;gap:.65em;padding:5px 11px;background:rgba(243,238,224,.76);border:1px solid rgba(24,54,97,.2);backdrop-filter:blur(6px);font-family:var(--mono);font-size:min(13px,1.8vh);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.62;transition:opacity .45s ease,background-color .3s ease,border-color .3s ease}
-  #hint.is-idle{opacity:0!important;pointer-events:none}
+  #hint{position:fixed;bottom:1.1vh;right:2.1vw;z-index:30;display:flex;align-items:center;gap:.45em;padding:2px 7px;background:rgba(245,243,252,.82);border:1px solid rgba(110,91,244,.22);backdrop-filter:blur(6px);font-family:var(--mono);font-size:clamp(9px,1.1vh,10.5px);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);opacity:.68;transition:opacity .45s ease,background-color .3s ease,border-color .3s ease}
+  #hint.is-idle{opacity:.42!important;pointer-events:auto}
   #hint:hover,#hint:focus-within{opacity:.95!important;pointer-events:auto}
-  #hint button{all:unset;display:inline-flex;align-items:center;gap:.42em;cursor:pointer;color:inherit;white-space:nowrap}
+  #hint button{all:unset;display:inline-flex;align-items:center;gap:.32em;cursor:pointer;color:inherit;white-space:nowrap}
   #hint button:hover,#hint button:focus-visible{opacity:1;color:var(--brass);text-decoration:underline;text-underline-offset:.3em}
-  #hint .ppt-key{padding:.12em .38em;border:1px solid rgba(24,54,97,.42);letter-spacing:.06em;color:var(--accent);font-weight:600}
+  #hint .ppt-key{padding:.05em .28em;font-size:9px;border:1px solid rgba(110,91,244,.42);letter-spacing:.04em;color:var(--accent);font-weight:600}
   #hint .ppt-sep{opacity:.45}
-  body.dark-bg #hint{background:rgba(11,28,54,.72);border-color:rgba(224,170,62,.3);color:#f6f1e4;opacity:.68}
-  body.dark-bg #hint .ppt-key{border-color:rgba(224,170,62,.55);color:var(--brass-bright)}
+  body.dark-bg #hint{background:rgba(22,17,42,.80);border-color:rgba(138,91,244,.34);color:#f5f3fc;opacity:.72}
+  body.dark-bg #hint .ppt-key{border-color:rgba(138,91,244,.55);color:var(--accent-bright)}
   body.dark-bg #hint button:hover,#hint.dark-bg button:focus-visible{color:var(--brass-bright)}
   body.low-power #hint{color:var(--accent-ink);opacity:.78}
-  body.dark-bg.low-power #hint{color:#f6f1e4;opacity:.78}
-  body.accent-bg #hint,body.accent-bg.low-power #hint{background:rgba(11,28,54,.72);border-color:rgba(224,170,62,.34);color:#f6f1e4;opacity:.74}
+  body.dark-bg.low-power #hint{color:#f5f3fc;opacity:.78}
+  body.accent-bg #hint,body.accent-bg.low-power #hint{background:rgba(22,17,42,.84);border-color:rgba(138,91,244,.48);color:#f5f3fc;opacity:.86}
 
   /* ============ 演讲者模式 ============ */
   body.ppt-audience #hint,body.ppt-audience #nav,
@@ -1162,12 +1170,12 @@
   #overview [data-animate="split-statement"] .half{opacity:1!important;transform:none!important}
   #overview .slide *{animation:none!important;transition:none!important}
 
-  /* 统一卡片样式 token: card-fill (Archival Parchment) + card-ink (Naval Ink) + card-accent (Allied Navy) */
-  .card-fill{background:rgba(244,239,226,.94);border:1px solid rgba(24,54,97,.22);backdrop-filter:blur(4px);color:var(--text-primary)}
+  /* 统一卡片样式 token: card-fill (Snow-Mint) + card-ink (Miku Charcoal) + card-accent (Vocaloid Stage) */
+  .card-fill{background:rgba(246,244,253,.95);border:1px solid rgba(110,91,244,.24);backdrop-filter:blur(4px);color:var(--text-primary)}
   .card-fill .t-meta{color:var(--text-secondary)}
-  .card-ink{background:var(--ink);border:1px solid rgba(224,170,62,.28);color:var(--paper)}
+  .card-ink{background:var(--ink);border:1px solid rgba(138,91,244,.34);color:var(--paper)}
   .card-ink .t-meta,.card-ink .t-cat{color:var(--brass-bright)}
-  .card-accent{background:linear-gradient(160deg, rgba(24,54,97,.96) 0%, rgba(11,28,54,.98) 100%);border:1px solid rgba(224,170,62,.35);color:var(--accent-on)}
+  .card-accent{background:linear-gradient(160deg, rgba(28,21,54,.96) 0%, rgba(17,13,34,.98) 100%);border:1px solid rgba(138,91,244,.42);color:var(--accent-on)}
   .card-accent .t-meta,.card-accent .t-cat{color:var(--accent-on)}
 
   /* ============ 动效 (与原模板一致 + recipe target 预隐藏防闪屏) ============ */
@@ -1238,7 +1246,7 @@
   }
   body.is-win [style*="font-weight:200"]{font-weight:300 !important}
 
-  /* 3D Pacific Island-Hopping Theater Canvas */
+  /* 3D Hatsune Miku Vocaloid Concert Stage Canvas */
   #bg-three{
     position:fixed;inset:0;width:100vw;height:100vh;
     z-index:0;display:block;pointer-events:none;
@@ -1246,17 +1254,17 @@
   body.low-power #bg-three,
   body.ppt-preview #bg-three{display:none!important}
 
-  /* 全屏铺满模式 · 透出 Three.js 太平洋战区舞台 */
-  body.canvas-mode{background:#071426}
+  /* 全屏铺满模式 · 透出 Three.js 初音未来舞台 */
+  body.canvas-mode{background:#110d22}
   body.canvas-mode canvas.bg{display:none !important}
   body.canvas-mode .slide{background:transparent;padding:0;align-items:stretch;justify-content:stretch}
   body.canvas-mode .slide.hero{background:transparent}
-  body.low-power.canvas-mode{background:#0b1c36}
+  body.low-power.canvas-mode{background:#171230}
 
   .canvas-card{
     width:100vw;
     height:100vh;
-    background:radial-gradient(ellipse 68% 64% at 50% 52%, rgba(241,235,218,.48) 0%, rgba(241,235,218,.68) 60%, rgba(232,223,200,.84) 100%);
+    background:radial-gradient(ellipse 68% 64% at 50% 52%, rgba(245,243,252,.82) 0%, rgba(239,234,250,.89) 60%, rgba(229,223,246,.95) 100%);
     color:var(--ink);
     padding:5.6vh 5vw 4.4vh;
     display:flex;flex-direction:column;
@@ -1264,7 +1272,7 @@
     box-shadow:none;
     border-radius:0;
   }
-  /* Tactical corner ticks & subtle archival chart hairline framing */
+  /* Synth UI corner ticks */
   .canvas-card::before{
     content:"";position:absolute;inset:2.2vh 2vw;pointer-events:none;z-index:0;
     background:
@@ -1278,28 +1286,28 @@
       linear-gradient(var(--brass), var(--brass)) bottom right / 2px 18px no-repeat;
     opacity:.68;
   }
-  .slide.dark .canvas-card{background:rgba(18,26,36,.84);color:var(--paper)}
+  .slide.dark .canvas-card{background:rgba(20,15,38,.86);color:var(--paper)}
   .slide.accent .canvas-card{
-    background:radial-gradient(ellipse 72% 68% at 54% 50%, rgba(10,24,48,.52) 0%, rgba(10,24,48,.66) 60%, rgba(7,18,36,.80) 100%);
-    color:#f6f1e4;
+    background:radial-gradient(ellipse 72% 68% at 54% 50%, rgba(24,18,46,.58) 0%, rgba(19,14,38,.74) 60%, rgba(14,10,28,.88) 100%);
+    color:#f3fbfa;
   }
   .slide.accent .canvas-card::before{
     background:
-      linear-gradient(var(--brass-bright), var(--brass-bright)) top left / 22px 2px no-repeat,
-      linear-gradient(var(--brass-bright), var(--brass-bright)) top left / 2px 22px no-repeat,
-      linear-gradient(var(--brass-bright), var(--brass-bright)) top right / 22px 2px no-repeat,
-      linear-gradient(var(--brass-bright), var(--brass-bright)) top right / 2px 22px no-repeat,
+      linear-gradient(var(--accent-bright), var(--accent-bright)) top left / 22px 2px no-repeat,
+      linear-gradient(var(--accent-bright), var(--accent-bright)) top left / 2px 22px no-repeat,
+      linear-gradient(var(--accent-bright), var(--accent-bright)) top right / 22px 2px no-repeat,
+      linear-gradient(var(--accent-bright), var(--accent-bright)) top right / 2px 22px no-repeat,
       linear-gradient(var(--brass-bright), var(--brass-bright)) bottom left / 22px 2px no-repeat,
       linear-gradient(var(--brass-bright), var(--brass-bright)) bottom left / 2px 22px no-repeat,
       linear-gradient(var(--brass-bright), var(--brass-bright)) bottom right / 22px 2px no-repeat,
       linear-gradient(var(--brass-bright), var(--brass-bright)) bottom right / 2px 22px no-repeat;
-    opacity:.85;
+    opacity:.88;
   }
-  .slide.grey .canvas-card{background:radial-gradient(ellipse 68% 64% at 50% 52%, rgba(235,228,208,.50) 0%, rgba(241,235,218,.68) 60%, rgba(230,221,198,.84) 100%);color:var(--ink)}
+  .slide.grey .canvas-card{background:radial-gradient(ellipse 68% 64% at 50% 52%, rgba(240,236,251,.84) 0%, rgba(245,243,252,.89) 60%, rgba(229,223,246,.95) 100%);color:var(--ink)}
   .slide.split .canvas-card{padding:0;flex-direction:row;background:transparent;backdrop-filter:none}
   .slide.split .canvas-card::before{opacity:.42}
 
-  /* ============ ASCII 点阵呼吸场 · Pacific Command Cover/Closing ============ */
+  /* ============ ASCII 点阵呼吸场 · Vocaloid Stage Cover/Closing ============ */
   canvas.ascii-bg{
     position:absolute;inset:0;width:100%;height:100%;
     pointer-events:none;z-index:0;
@@ -1308,9 +1316,9 @@
             mask-image:radial-gradient(ellipse 90% 85% at 72% 50%, rgba(0,0,0,.95) 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.22) 100%);
   }
   .canvas-card > *:not(.ascii-bg){position:relative;z-index:1}
-  .slide.accent .canvas-card .chrome-min{color:rgba(246,241,228,.84);border-bottom:1px solid rgba(224,170,62,.28);padding-bottom:1.2vh}
-  .slide.accent .canvas-card .t-meta{color:rgba(246,241,228,.82)}
-  .split-half > .half.b-accent .chrome-min{color:rgba(246,241,228,.84);border-bottom:1px solid rgba(224,170,62,.28);padding-bottom:1.2vh}
+  .slide.accent .canvas-card .chrome-min{color:rgba(245,243,252,.86);border-bottom:1px solid rgba(138,91,244,.32);padding-bottom:1.2vh}
+  .slide.accent .canvas-card .t-meta{color:rgba(220,244,242,.84)}
+  .split-half > .half.b-accent .chrome-min{color:rgba(245,243,252,.86);border-bottom:1px solid rgba(138,91,244,.32);padding-bottom:1.2vh}
 
   /* 编号目录页 · 超大数字 + 国家名风格 — 越大越细 */
   .num-mega{
@@ -1803,10 +1811,10 @@
 
   /* 半屏 statement (参考图 7) */
   .split-half{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;align-items:stretch}
-  .split-half > .half{padding:5vh 3.4vw;display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse 72% 68% at 50% 50%, rgba(241,235,218,.52) 0%, rgba(241,235,218,.68) 62%, rgba(232,223,200,.84) 100%)}
+  .split-half > .half{padding:5vh 3.4vw;display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse 72% 68% at 50% 50%, rgba(245,243,252,.78) 0%, rgba(239,234,250,.86) 62%, rgba(229,223,246,.94) 100%)}
   .split-half > .half.r-border{border-left:1px solid rgba(18,26,36,.18)}
   .split-half > .half.b-grey{background:rgba(235,228,208,.70)}
-  .split-half > .half.b-accent{background:radial-gradient(ellipse 72% 68% at 50% 50%, rgba(10,24,48,.52) 0%, rgba(10,24,48,.66) 62%, rgba(7,18,36,.80) 100%);color:#f6f1e4;border-right:1px solid rgba(224,170,62,.32)}
+  .split-half > .half.b-accent{background:radial-gradient(ellipse 72% 68% at 50% 50%, rgba(24,18,46,.62) 0%, rgba(19,14,38,.78) 62%, rgba(14,10,28,.90) 100%);color:#f5f3fc;border-right:1px solid rgba(138,91,244,.36)}
   .split-half > .half.b-ink{background:rgba(18,26,36,.86);color:var(--paper)}
 
   /* 极简页眉 — t-meta 风格 (Carbon productive label-01) */
@@ -1817,7 +1825,7 @@
     color:var(--text-helper);
     flex:0 0 auto;
     margin-bottom:var(--sp-9);   /* 48px */
-    border-bottom:1px solid rgba(24,54,97,.16);
+    border-bottom:1px solid rgba(110,91,244,.18);
     padding-bottom:1.1vh;
   }
   .canvas-card .chrome-min.tight{margin-bottom:var(--sp-7)}   /* 32px */
@@ -1838,39 +1846,39 @@
     .grid-12{grid-template-columns:repeat(6,1fr)}
   }
 
-  /* ============ 品牌主题 · WWII US Pacific Command / Archival Map ============ */
+  /* ============ 品牌主题 · Modern Hatsune Miku (V4X / NT / Concert Stage) ============ */
   [data-theme="brand"]{
-    --paper:#f3eee0;--paper-2:#e7e0ce;--ink:#121a24;--muted:#4b5666;
-    --grey-1:#e6dfcc;--grey-2:#c6bda6;--grey-3:#635c4d;
-    --accent:#183661;--accent-on:#f6f1e4;--accent-ink:#183661;
-    --accent-bright:#3d6cb0;--accent-deep:#0b1c36;--accent-display:#183661;
-    --accent-ink-inverse:#e0aa3e;--accent-soft:#d9dfea;
-    --brass:#c9922c;--brass-bright:#e0aa3e;--brass-rgb:201,146,44;
-    --text-primary:#121a24;--text-body:#1c2633;--text-secondary:#354152;
-    --text-helper:#4b5666;--text-placeholder:#7a725e;--text-on-color:#f6f1e4;
-    --line-strong:#8d846f;--line:#c6bda6;--line-subtle:#d6ceb9;
-    --ink-rgb:18,26,36;--paper-rgb:243,238,224;--accent-rgb:24,54,97;
-    --accent-on-rgb:246,241,228;--accent-on-text:#f6f1e4;--accent-on-text-rgb:246,241,228;
+    --paper:#f5f3fc;--paper-2:#e4f3f1;--ink:#161b26;--muted:#4f5d6b;
+    --grey-1:#ede9fa;--grey-2:#cec6eb;--grey-3:#5e567d;
+    --accent:#5b46d8;--accent-on:#f7f5fe;--accent-ink:#4b43df;
+    --accent-bright:#8a5bf4;--accent-deep:#141029;--accent-display:#5b46d8;
+    --accent-ink-inverse:#8a5bf4;--accent-soft:#d5f1ee;
+    --brass:#d6428e;--brass-bright:#ffa7ca;--brass-rgb:214,66,142;
+    --text-primary:#18142b;--text-body:#251f40;--text-secondary:#433b63;
+    --text-helper:#584f78;--text-placeholder:#837aa3;--text-on-color:#f7f5fe;
+    --line-strong:#8e83b8;--line:#cbc2ea;--line-subtle:#ded8f4;
+    --ink-rgb:24,20,43;--paper-rgb:245,243,252;--accent-rgb:91,70,216;
+    --accent-on-rgb:247,245,254;--accent-on-text:#f7f5fe;--accent-on-text-rgb:247,245,254;
     color-scheme:light;
   }
 
-  /* Tactical Signal Brass Accents on Key Structural Elements */
+  /* Miku Signal Magenta & V4X Teal Accents on Key Structural Elements */
   .t-cat.accent{color:var(--accent-ink);position:relative;padding-left:14px}
   .t-cat.accent::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;background:var(--brass)}
-  .tl-node.accent .dot{background:var(--brass);box-shadow:0 0 0 4px rgba(201,146,44,.22)}
-  .stack-block.b-accent{background:linear-gradient(165deg, rgba(24,54,97,.97) 0%, rgba(11,28,54,.98) 100%);color:var(--accent-on);border-top:3px solid var(--brass-bright)}
+  .tl-node.accent .dot{background:var(--brass);box-shadow:0 0 0 4px rgba(214,66,142,.24)}
+  .stack-block.b-accent{background:linear-gradient(165deg, rgba(75,67,223,.95) 0%, rgba(56,47,168,.97) 100%);color:var(--accent-on);border-top:3px solid var(--brass-bright)}
   .stack-block.b-ink{background:var(--ink);color:var(--paper);border-top:3px solid var(--brass)}
-  .stack-block.b-grey{background:rgba(244,239,226,.94);color:var(--ink);border:1px solid rgba(24,54,97,.22);border-top:3px solid var(--accent);backdrop-filter:blur(4px)}
-  .callout{border:1px solid rgba(24,54,97,.22);border-left:4px solid var(--brass);background:rgba(244,239,226,.94) !important;backdrop-filter:blur(4px);opacity:1}
+  .stack-block.b-grey{background:rgba(246,244,253,.95);color:var(--ink);border:1px solid rgba(110,91,244,.24);border-top:3px solid var(--accent);backdrop-filter:blur(4px)}
+  .callout{border:1px solid rgba(110,91,244,.24);border-left:4px solid var(--brass);background:rgba(246,244,253,.95) !important;backdrop-filter:blur(4px);opacity:1}
 
-  /* High-contrast text readability over visible Pacific map */
+  /* High-contrast text readability over 3D Miku Stage */
   .canvas-card .chrome-min,
   .canvas-card .h-xl,
   .canvas-card .t-cat,
   .canvas-card .body-sm{
-    text-shadow:0 1px 0 rgba(244,239,226,.82), 0 0 10px rgba(244,239,226,.55);
+    text-shadow:0 1px 0 rgba(245,243,252,.86), 0 0 10px rgba(245,243,252,.65);
   }
-  .canvas-card .chrome-min{color:#2c3a4c}
+  .canvas-card .chrome-min{color:#2f4454}
   .canvas-card .body-sm{opacity:.94;color:var(--text-primary)}
   .slide.accent .canvas-card .chrome-min,
   .slide.accent .canvas-card h1,
@@ -1881,10 +1889,10 @@
   .half.b-accent .kpi-thin,
   .half.b-accent .t-meta,
   .half.b-accent [data-anim="manifesto"]{
-    text-shadow:0 1px 10px rgba(4,10,22,.92), 0 0 2px rgba(4,10,22,.98);
+    text-shadow:0 1px 12px rgba(8,12,24,.92), 0 0 2px rgba(8,12,24,.98);
   }
   .tl-node{
-    background:linear-gradient(90deg, rgba(244,239,226,.68) 0%, rgba(244,239,226,.52) 100%);
+    background:linear-gradient(90deg, rgba(245,243,252,.76) 0%, rgba(245,243,252,.62) 100%);
     padding-right:1.2vw;
   }
   .tl-node .yr,
@@ -1892,45 +1900,45 @@
   .tl-node .desc{
     opacity:1;
     color:var(--text-primary);
-    text-shadow:0 1px 0 rgba(244,239,226,.88);
+    text-shadow:0 1px 0 rgba(245,243,252,.92);
   }
   .duo-compare .col-list.lomba-ledger{
-    background:rgba(244,239,226,.72);
+    background:rgba(245,243,252,.82);
     backdrop-filter:blur(4px);
     padding:0 1vw !important;
-    border:1px solid rgba(24,54,97,.18);
+    border:1px solid rgba(110,91,244,.20);
   }
   .duo-compare .col-list li,
   .duo-compare .col-tag,
   .duo-compare figcaption strong,
   .duo-compare figcaption .t-body-sm{
     color:var(--text-primary) !important;
-    text-shadow:0 1px 0 rgba(244,239,226,.92), 0 0 10px rgba(244,239,226,.75);
+    text-shadow:0 1px 0 rgba(245,243,252,.92), 0 0 10px rgba(245,243,252,.75);
   }
   .duo-compare figcaption{
-    background:rgba(244,239,226,.62);
+    background:rgba(245,243,252,.72);
     backdrop-filter:blur(3px);
     padding:1.2vh 1vw;
-    border:1px solid rgba(24,54,97,.14);
+    border:1px solid rgba(110,91,244,.16);
   }
   .takeaway-list{
-    background:rgba(244,239,226,.70);
+    background:rgba(246,244,253,.88);
     backdrop-filter:blur(4px);
     padding:0 1vw;
-    border:1px solid rgba(24,54,97,.16);
+    border:1px solid rgba(110,91,244,.18);
   }
 
-  /* ============ Progress Bar + Tactical Radar HUD Polish ============ */
+  /* ============ Progress Bar + Miku Synth HUD Polish ============ */
   #progress-bar{
     position:fixed;top:0;left:0;height:3px;width:12.5%;
-    background:linear-gradient(90deg, var(--accent) 0%, var(--brass) 100%);
-    box-shadow:0 0 10px rgba(201,146,44,.42);
+    background:linear-gradient(90deg, var(--accent-bright) 0%, var(--brass) 100%);
+    box-shadow:0 0 10px rgba(138,91,244,.5);
     z-index:45;
     transition:width .65s cubic-bezier(.22,1,.36,1),background-color .4s ease;
     pointer-events:none;
   }
-  body.accent-bg #progress-bar{background:linear-gradient(90deg, rgba(246,241,228,.85) 0%, var(--brass-bright) 100%);box-shadow:0 0 12px rgba(224,170,62,.6)}
-  body.split-bg #progress-bar{background:linear-gradient(to right, var(--brass-bright) 0%, var(--brass-bright) 50%, var(--accent) 50%, var(--accent) 100%)}
+  body.accent-bg #progress-bar{background:linear-gradient(90deg, var(--accent-bright) 0%, var(--brass-bright) 100%);box-shadow:0 0 12px rgba(69,209,197,.6)}
+  body.split-bg #progress-bar{background:linear-gradient(to right, var(--brass-bright) 0%, var(--brass-bright) 50%, var(--accent-bright) 50%, var(--accent-bright) 100%)}
   body.low-power #progress-bar{transition:none!important}
 
   .photo-slot{
@@ -1943,11 +1951,11 @@
   }
   .photo-slot:hover{transform:translateY(-3px);border-color:var(--brass)}
   .slide.accent .photo-slot{
-    background:rgba(11,28,54,.55);
-    border-color:rgba(224,170,62,.45);
+    background:rgba(19,24,38,.58);
+    border-color:rgba(69,209,197,.48);
     color:var(--accent-on);
   }
-  .slide.accent .photo-slot:hover{border-color:var(--brass-bright);background:rgba(11,28,54,.72)}
+  .slide.accent .photo-slot:hover{border-color:var(--brass-bright);background:rgba(19,24,38,.74)}
   .photo-slot img{
     position:absolute;inset:0;width:100%;height:100%;
     object-fit:cover;object-position:center 35%;display:block;
@@ -1955,12 +1963,12 @@
   }
   .photo-slot:hover img{transform:scale(1.04)}
   .photo-slot.portrait-cover{
-    background:#0b1c36;
-    border:1px solid rgba(224,170,62,.45);
+    background:#131824;
+    border:1px solid rgba(69,209,197,.48);
   }
   .photo-slot.portrait-cover::after{
     content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(circle at 50% 35%, transparent 54%, rgba(11,28,54,.46) 100%);
+    background:radial-gradient(circle at 50% 35%, transparent 54%, rgba(19,24,36,.46) 100%);
   }
   .photo-slot.portrait-cover img{
     object-position:center 15%;
@@ -2004,6 +2012,7 @@
     50%{transform:scale(1.45);opacity:.45}
   }
   body.low-power .pulse-dot{animation:none!important}
+
 </style>
 </head>
 <body class="canvas-mode">
@@ -2040,11 +2049,8 @@
 <canvas id="bg-three" aria-hidden="true"></canvas>
 <canvas id="bg-grid" class="bg"></canvas>
 <div id="progress-bar" aria-hidden="true"></div>
-<div id="hint" role="toolbar" aria-label="Kontrol cepat">
-  <span>← → Navigasi</span><span class="ppt-sep">·</span>
-  <button id="ppt-low-power-btn" type="button"><span class="ppt-key">B</span><span class="ppt-low-power-label">Statis</span></button><span class="ppt-sep">·</span>
-  <button id="ppt-overview-btn" type="button"><span class="ppt-key">ESC</span>Grid</button><span class="ppt-sep">·</span>
-  <button id="ppt-presenter-btn" type="button"><span class="ppt-key">P</span>Presenter</button>
+<div id="hint" role="toolbar" aria-label="Kontrol layar penuh">
+  <button id="ppt-fullscreen-btn" type="button" title="Layar Penuh (F11)"><span class="ppt-key">⛶</span><span class="ppt-fs-label">Fullscreen</span></button>
 </div>
 
 <div id="deck">
@@ -2118,27 +2124,27 @@
       <div class="timeline-v" style="margin-top:0">
         <div class="tl-node">
           <span class="dot"></span>
-          <span class="yr">KELAS XI</span>
+          <span class="yr">SEBELUM XII</span>
           <span class="multi">01</span>
-          <p class="desc" style="font-size:max(min(19px,2.64vh),1.08vw)"><strong>Sebelum Kelas XII:</strong> Terpaku di CTF &amp; teknis siber saja (finalis <strong>Cyber Jawara Bogor</strong>), belajar mengalir tanpa arah industri yang luas.</p>
+          <p class="desc" style="font-size:max(min(17.5px,2.42vh),1.0vw)">Hal yang saya pahami tentang diri saya sebelum naik ke kelas XII adalah <strong>saya masih terpaku di bidang teknis Cyber Security saja</strong> dan belajar mengalir tanpa arah industri yang luas.</p>
         </div>
         <div class="tl-node">
           <span class="dot"></span>
           <span class="yr">KELAS XII</span>
           <span class="multi">02</span>
-          <p class="desc" style="font-size:max(min(19px,2.64vh),1.08vw)"><strong>Kesadaran Baru:</strong> Perlu perluas ke DevOps &amp; Software Engineering—berani ikut <strong>Hackathon</strong> pertama hingga menang &amp; terbiasa kerja tim.</p>
+          <p class="desc" style="font-size:max(min(17.5px,2.42vh),1.0vw)">Hal baru yang saya pahami tentang diri saya setelah naik ke kelas XII adalah <strong>saya perlu memperluas keahlian ke DevOps &amp; Software Engineering serta membiasakan diri bekerja dalam tim</strong>.</p>
         </div>
         <div class="tl-node accent">
           <span class="dot"></span>
           <span class="yr">TERCAPAI</span>
           <span class="multi">03</span>
-          <p class="desc" style="font-size:max(min(19px,2.64vh),1.08vw)"><strong>Target Awal XII:</strong> Lulus bootcamp Go (Sanbercode) &amp; Docker/K8s (Adinusa), <strong>Juara 1 C.O.D.E Challenge</strong>, juara <strong>Hackathon</strong>, &amp; diterima kerja + <strong>Beasiswa SEMESTA SEVIMA</strong>.</p>
+          <p class="desc" style="font-size:max(min(17.5px,2.42vh),1.0vw)">Target dan harapan saya di awal Kelas XII <strong>adalah memenangkan lomba Cyber Security setelah puluhan kali mencoba dan gagal</strong>, dan itu <strong>tercapai</strong> karena <strong>konsisten belajar, bahkan bisa memenangkan lomba di bidang lain yaitu Software Engineering</strong>.</p>
         </div>
         <div class="tl-node">
           <span class="dot"></span>
           <span class="yr">NEXT FOCUS</span>
           <span class="multi">04</span>
-          <p class="desc" style="font-size:max(min(19px,2.64vh),1.08vw)"><strong>Nilai &amp; Perbaikan:</strong> Adaptabilitas &amp; berani keluar zona nyaman. Fokus berikutnya: bangun konsistensi serta seimbangkan kerja/PKL di SEVIMA dan sekolah.</p>
+          <p class="desc" style="font-size:max(min(17.5px,2.42vh),1.0vw)">Nilai terbesar yang saya dapatkan selama 1 semester <strong>adalah adaptabilitas &amp; keberanian keluar dari zona nyaman</strong>. Fokus perbaikan di semester berikutnya <strong>adalah membangun konsistensi serta memaksimalkan kinerja selama bekerja di SEVIMA</strong>.</p>
         </div>
       </div>
     </div>
@@ -2535,7 +2541,7 @@ const SPEAKER_NOTES = [
   {
     id: 'refleksi-umum', title: 'Refleksi Umum', section: 'Refleksi', minutes: 1.5,
     purpose: 'Menunjukkan refleksi jujur perubahan fokus dari CTF ke DevOps/SWE serta target yang berhasil dicapai',
-    talk: ['Saat kelas XI terlalu terpaku pada CTF saja (finalis Cyber Jawara Bogor, tapi belum juara)', 'Masuk kelas XII sadar peluang industri lebih luas di DevOps & Software Engineering, berani ikut hackathon sampai menang dan terbiasa kerja tim', 'Target awal XII tercapai: bootcamp Go Sanbercode, Docker/K8s Adinusa, Juara 1 C.O.D.E Challenge, menang hackathon, dan diterima kerja + Beasiswa SEMESTA SEVIMA', 'Nilai terbesar: adaptabilitas & keluar zona nyaman; fokus ke depan jaga konsistensi saat kerja & PKL di SEVIMA'],
+    talk: ['Saat kelas XI terlalu terpaku pada bidang teknis Cyber Security saja tanpa arah industri yang luas', 'Masuk kelas XII sadar perlu memperluas keahlian ke DevOps & Software Engineering serta terbiasa kerja tim', 'Target awal XII tercapai: memenangkan lomba Cyber Security setelah puluhan kali gagal berkat konsisten belajar, bahkan bisa memenangkan lomba di bidang lain yaitu Software Engineering', 'Nilai terbesar: adaptabilitas & keluar zona nyaman; fokus semester depan membangun konsistensi dan memaksimalkan kinerja kerja di SEVIMA'],
     transition: 'Dari refleksi perjalanan diri, lanjut ke implementasi nyata kerja tim pada Project Inkubasi SIJA'
   },
   {
@@ -3522,6 +3528,21 @@ window.__pptPresenter=(()=>{
     document.getElementById('ppt-low-power-btn')?.addEventListener('click',()=>window.__setLowPowerMode(!window.__lowPowerMode));
     document.getElementById('ppt-overview-btn')?.addEventListener('click',toggleOverview);
     document.getElementById('ppt-presenter-btn')?.addEventListener('click',()=>enterPresenter(true));
+    const fsBtn=document.getElementById('ppt-fullscreen-btn');
+    if(fsBtn){
+      const syncFs=()=>{
+        const lbl=fsBtn.querySelector('.ppt-fs-label');
+        if(lbl) lbl.textContent=document.fullscreenElement?'Keluar':'Fullscreen';
+      };
+      fsBtn.addEventListener('click',async()=>{
+        try{
+          if(document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        }catch(e){}
+      });
+      document.addEventListener('fullscreenchange',syncFs);
+      syncFs();
+    }
     if(requestedMode==='audience')initAudience();else if(requestedMode==='preview')initPreview();else if(requestedMode==='presenter')enterPresenter(false);
   }
   setInterval(()=>{
@@ -3747,6 +3768,17 @@ if(motion){
     kpis.forEach((cell, i)=>{
       runAnim(slide, cell, {opacity:[0,1], y:[8, 0]},
         {duration:.4, delay:1.0 + i*.07, easing:EASE_PROD});
+    });
+
+    const mikuPod = slide.querySelector('.miku-pod');
+    if(mikuPod){
+      runAnim(slide, mikuPod, {opacity:[0,1], scale:[.96, 1]},
+        {duration:.55, delay:.1, easing:EASE_ENTRY_EXP});
+    }
+    const mikuCards = [...slide.querySelectorAll('.miku-card')];
+    mikuCards.forEach((card, i)=>{
+      runAnim(slide, card, {opacity:[0,1], y:[14, 0]},
+        {duration:.5, delay:.18 + i*.09, easing:EASE_ENTRY_EXP});
     });
   }
 
@@ -4394,13 +4426,13 @@ if(motion){
 </script>
 
 <script type="module">
-/* =============== Three.js 3D WWII Pacific Island-Hopping Campaign Stage =============== */
+/* =============== Three.js 3D Koseki Bijou — Progressive Advent Escape -> Prism Radiance Journey =============== */
 let THREE;
 try {
-  THREE = await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js');
+  THREE = await import('three');
   window.THREE = THREE;
 } catch(e) {
-  console.warn('[bg-three] Three.js CDN failed, falling back to 2D Pacific tactical radar', e);
+  console.warn('[bg-three] Three.js CDN failed, falling back to 2D Bijou progression chart', e);
 }
 
 (function(){
@@ -4417,461 +4449,92 @@ try {
     mouseY = (e.clientY / Math.max(1, innerHeight) - 0.5) * 2;
   }, { passive: true });
 
-  // 8 progressive island-hopping campaign waypoints ascending SW -> NE
-  // Geographic projection bounds covering WWII Pacific Theater (98°E to 134°W, 26°S to 64°N)
-  const LON_MIN = 98, LON_MAX = 226;
-  const LAT_MIN = -26, LAT_MAX = 64;
-  const PLANE_W = 186, PLANE_D = 136;
-
-  function lonLatToUV(lon, lat){
-    return [
-      (lon - LON_MIN) / (LON_MAX - LON_MIN),
-      (LAT_MAX - lat) / (LAT_MAX - LAT_MIN)
-    ];
-  }
-  function lonLatToWorld(lon, lat, y = 0){
-    const [u, v] = lonLatToUV(lon, lat);
-    return [(u - 0.5) * PLANE_W, y, (v - 0.5) * PLANE_D];
-  }
-
-  // 8 Historical Island-Hopping Campaign Waypoints (0..7)
-  const CAMPAIGN_WAYPOINTS = [
-    { id: 0, name: 'PEARL HARBOR', lon: 202.0, lat: 21.3, camOff: [  2, 24, 26], lookOff: [-10, 0, -2] },
-    { id: 1, name: 'MIDWAY',       lon: 182.6, lat: 28.2, camOff: [  4, 25, 28], lookOff: [ -3, 0,  1] },
-    { id: 2, name: 'GUADALCANAL',  lon: 160.1, lat: -9.6, camOff: [  3, 25, 28], lookOff: [ -2, 0, -1] },
-    { id: 3, name: 'TARAWA',       lon: 173.0, lat:  1.4, camOff: [  4, 26, 30], lookOff: [ -4, 0,  1] },
-    { id: 4, name: 'SAIPAN',       lon: 145.7, lat: 15.2, camOff: [  3, 25, 29], lookOff: [ -2, 0,  0] },
-    { id: 5, name: 'LEYTE',        lon: 125.0, lat: 10.8, camOff: [  6, 24, 27], lookOff: [  2, 0,  0] },
-    { id: 6, name: 'IWO JIMA',     lon: 141.3, lat: 24.8, camOff: [  4, 23, 26], lookOff: [ -2, 0, -2] },
-    { id: 7, name: 'TOKYO BAY',    lon: 139.8, lat: 35.4, camOff: [  5, 23, 26], lookOff: [ -2, 0,  2] },
+  // 8 Progressive Hololive -Advent- / Koseki Bijou Lore Waypoints (Ascending Underground Cell -> Prism Radiance Summit)
+  const BIJOU_WAYPOINTS = [
+    { id: 0, name: '01 GENESIS SEAM',      pos: [-58,  0.0,  26], camOff: [  4, 21, 28], lookOff: [-6,  1.5, -2] },
+    { id: 1, name: '02 THE CELL',          pos: [-42,  1.6,  14], camOff: [  5, 22, 27], lookOff: [-2,  1.8, -1] },
+    { id: 2, name: '03 BREAKOUT ASCENT',   pos: [-24,  3.6,  22], camOff: [  4, 23, 28], lookOff: [-2,  2.2, -1] },
+    { id: 3, name: '04 MOAI PORTAL',       pos: [ -8,  5.4,   4], camOff: [  5, 22, 27], lookOff: [-2,  2.4,  0] },
+    { id: 4, name: '05 CRYSTAL CATHEDRAL', pos: [ 10,  7.2, -10], camOff: [  6, 22, 27], lookOff: [ 0,  2.6,  0] },
+    { id: 5, name: '06 PRISM ARMORY',      pos: [ 26,  9.2,   6], camOff: [  5, 22, 26], lookOff: [ 1,  2.8,  0] },
+    { id: 6, name: '07 PEBBLE GARDEN',     pos: [ 42, 11.2, -14], camOff: [  4, 21, 26], lookOff: [-1,  3.0,  0] },
+    { id: 7, name: '08 PRISM RADIANCE',    pos: [ 58, 13.4, -26], camOff: [  4, 21, 26], lookOff: [-2,  3.4,  1] },
   ];
 
-  // Stylized WWII Pacific Theater Landmasses ([lon, lat] rings; lon > 180 = deg W)
-  const LAND_POLYGONS = [
-    // East Asia / Manchuria / Korea / Siberia / Kamchatka framing NW corner
-    { name: '', pts: [
-      [98,64],[164,64],[163,56],[159,52],[156.5,50.8],[155.5,53.5],[156,57.5],[152,59.5],
-      [144,59.2],[138,56.5],[137,53.5],[141,52.2],[140.5,48.5],[137.5,45.5],[133.5,43.2],
-      [131,42.8],[129.2,41.0],[129.2,37.8],[129.1,35.1],[126.5,34.7],[126.2,37.4],[124.2,39.8],
-      [122.0,39.0],[121.2,40.5],[118.2,39.1],[120.5,37.4],[122.5,37.0],[119.6,34.8],[121.8,31.2],
-      [121.6,29.5],[120.0,26.8],[117.6,23.8],[114.2,22.2],[110.2,20.2],[108.5,21.4],[106.5,20.5],
-      [109.2,13.2],[107.0,10.4],[104.8,8.6],[104.5,10.4],[98,12.2]
-    ]},
-    // Hainan
-    { name: '', pts: [[109.1,19.9],[110.8,20.0],[110.4,18.4],[108.7,18.6]] },
-    // Sakhalin
-    { name: '', pts: [[142.3,54.2],[143.6,51.2],[143.3,46.6],[141.9,46.0],[141.7,50.8]] },
-    // Hokkaido
-    { name: '', pts: [[141.8,45.5],[145.6,43.4],[143.3,42.0],[141.2,41.4],[139.9,42.4],[140.2,43.8]] },
-    // Honshu (with Tokyo Bay indentation)
-    { name: 'JAPAN', lx: 138.2, ly: 36.8, pts: [
-      [141.3,41.3],[142.0,39.4],[141.1,37.8],[140.8,35.7],[139.9,35.0],[139.8,35.6],
-      [139.5,35.1],[138.6,34.6],[136.8,34.3],[135.2,33.5],[133.2,34.2],[131.0,33.9],
-      [132.2,35.2],[135.4,35.7],[136.9,37.3],[139.3,38.0],[140.1,40.7]
-    ]},
-    // Shikoku
-    { name: '', pts: [[134.6,34.2],[134.2,33.1],[132.4,33.0],[132.7,34.0]] },
-    // Kyushu
-    { name: '', pts: [[131.0,33.8],[131.9,32.2],[130.6,31.1],[129.6,32.5],[130.2,33.5]] },
-    // Taiwan
-    { name: '', pts: [[121.5,25.2],[121.9,24.0],[120.8,21.9],[120.1,23.2],[120.9,24.8]] },
-    // Luzon (Philippines)
-    { name: 'PHILIPPINES', lx: 121.5, ly: 15.6, pts: [
-      [120.8,18.5],[122.3,17.2],[122.2,14.8],[124.0,13.1],[122.6,13.4],[120.6,14.1],[119.8,16.1]
-    ]},
-    // Mindoro, Palawan, Visayas, Leyte
-    { name: '', pts: [[120.3,13.4],[121.5,12.8],[121.1,12.2],[120.2,12.8]] },
-    { name: '', pts: [[119.6,11.3],[117.2,8.4],[116.9,8.9],[119.2,11.6]] },
-    { name: '', pts: [[125.4,12.5],[125.8,11.0],[124.7,10.1],[124.3,11.4]] },
-    { name: '', pts: [[122.0,11.8],[123.6,11.0],[122.9,9.3],[121.9,10.5]] },
-    // Mindanao
-    { name: '', pts: [[126.2,9.8],[126.5,7.0],[125.4,5.6],[122.1,6.9],[123.4,8.2],[125.0,9.0]] },
-    // Borneo
-    { name: 'BORNEO', lx: 114.2, ly: 1.5, pts: [
-      [115.4,6.9],[118.6,5.2],[117.6,1.2],[116.2,-3.6],[111.0,-3.2],[109.1,1.4],[112.4,3.2]
-    ]},
-    // Sulawesi
-    { name: '', pts: [[121.2,1.3],[125.1,1.5],[123.2,-1.1],[122.6,-4.6],[120.0,-5.5],[118.9,-2.1],[120.6,0.5]] },
-    // Java
-    { name: '', pts: [[105.4,-6.2],[110.2,-6.8],[114.5,-7.9],[114.1,-8.7],[106.1,-7.4]] },
-    // New Guinea
-    { name: 'NEW GUINEA', lx: 141.0, ly: -5.4, pts: [
-      [130.9,-1.3],[134.2,-2.6],[138.0,-1.5],[141.0,-2.6],[145.4,-4.7],[148.1,-8.0],
-      [150.8,-10.5],[147.2,-9.5],[143.0,-8.1],[138.4,-8.3],[134.6,-4.6],[132.1,-3.2]
-    ]},
-    // New Britain / Rabaul
-    { name: '', pts: [[148.5,-5.5],[152.3,-4.1],[151.6,-5.3],[149.0,-6.2]] },
-    // Bougainville
-    { name: '', pts: [[154.6,-5.5],[155.9,-6.8],[155.1,-6.7]] },
-    // Guadalcanal & Solomons
-    { name: '', pts: [[159.5,-9.3],[160.9,-9.8],[160.2,-10.0],[159.4,-9.6]] },
-    { name: '', pts: [[160.6,-8.4],[161.5,-9.2],[161.1,-9.4],[160.3,-8.7]] },
-    // Northern & Eastern Australia
-    { name: 'AUSTRALIA', lx: 138.5, ly: -20.0, pts: [
-      [129.0,-14.8],[131.0,-12.2],[136.8,-12.1],[136.0,-15.2],[140.4,-17.5],
-      [142.5,-10.7],[145.6,-15.0],[149.2,-20.6],[153.4,-26.0],[129.0,-26.0]
-    ]},
-    // Alaska Peninsula & Aleutian Islands
-    { name: 'ALEUTIAN IS.', lx: 194.0, ly: 55.0, pts: [
-      [226.0,64.0],[226.0,58.0],[216.0,56.4],[206.0,55.6],[197.0,54.8],[203.0,57.5],[214.0,62.0],[220.0,64.0]
-    ]},
-    // Hawaiian Islands (Big Island, Maui, Oahu, Kauai)
-    { name: 'HAWAIIAN IS.', lx: 202.0, ly: 17.8, pts: [[204.2,20.2],[205.2,19.5],[204.4,18.9],[203.9,19.5]] },
-    { name: '', pts: [[203.2,21.1],[204.0,20.7],[203.5,20.4]] },
-    { name: '', pts: [[201.6,21.7],[202.3,21.4],[201.9,21.1],[201.5,21.4]] },
-    { name: '', pts: [[200.2,22.2],[200.7,22.0],[200.4,21.8]] },
-  ];
+  const PLANE_W = 164, PLANE_D = 108;
 
-  // Island chains & atolls rendered as cartographic ring + islet markers
-  const ISLAND_CHAINS = [
-    // Aleutian chain stepping stones
-    [194.0,54.0],[190.5,53.2],[187.0,52.4],[183.5,52.0],[180.2,51.8],[177.0,52.1],[173.4,52.8],
-    // Kurils
-    [146.5,44.2],[148.2,45.3],[150.2,46.6],[152.3,48.0],[154.5,49.4],[156.2,50.5],
-    // Ryukyu / Okinawa
-    [130.5,30.3],[129.4,28.3],[127.8,26.4],[125.3,24.8],[124.2,24.4],
-    // Bonin / Volcano (Iwo Jima)
-    [142.2,27.1],[141.3,24.8],
-    // Marianas (Saipan, Tinian, Guam)
-    [145.7,15.2],[145.6,14.9],[144.8,13.4],
-    // Wake & Marcus & Midway
-    [166.6,19.3],[154.0,24.3],[182.6,28.2],
-    // Carolines (Palau, Yap, Truk, Ponape)
-    [134.5,7.5],[138.1,9.5],[151.8,7.4],[158.2,6.9],
-    // Marshalls (Eniwetok, Kwajalein, Majuro)
-    [162.3,11.5],[167.7,8.7],[171.4,7.1],
-    // Gilberts (Makin, Tarawa)
-    [172.8,3.1],[173.0,1.4],
-    // New Hebrides & Fiji
-    [167.2,-15.5],[168.4,-17.8],[178.0,-17.8]
-  ];
-
-  // Historical WWII 1942 Pacific Maximum Defensive Perimeter (dashed frontline)
-  const PERIMETER_LINE = [
-    [156.2,50.5],[173.4,52.8],[174.0,34.0],[168.0,19.5],[173.5,8.0],[174.0,0.0],
-    [165.0,-9.5],[153.0,-11.0],[142.0,-9.8],[128.0,-8.5],[115.0,-9.5],[104.0,-7.0]
-  ];
-
-  function createPacificMapCanvas(){
-    const W = 2048, H = 1024;
+  function createSanctuaryMapCanvas(){
     const c = document.createElement('canvas');
-    c.width = W; c.height = H;
+    c.width = 2048;
+    c.height = 1024;
     const ctx = c.getContext('2d');
 
-    const px = lon => lonLatToUV(lon, 0)[0] * W;
-    const py = lat => lonLatToUV(LON_MIN, lat)[1] * H;
-
-    // 1. Deep Pacific Bathymetric Ocean Base
-    const bg = ctx.createRadialGradient(W * 0.52, H * 0.48, 80, W * 0.52, H * 0.5, W * 0.72);
-    bg.addColorStop(0, '#0d2648');
-    bg.addColorStop(0.55, '#081b36');
-    bg.addColorStop(1, '#040f20');
+    // 1. Deep Amethyst Cavern -> Starry Prism Sky gradient
+    const bg = ctx.createLinearGradient(0, c.height, c.width, 0);
+    bg.addColorStop(0.0, '#0d091c');
+    bg.addColorStop(0.45, '#161130');
+    bg.addColorStop(0.8, '#1e1645');
+    bg.addColorStop(1.0, '#271c59');
     ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, c.width, c.height);
 
-    // Subtle deep-ocean trenches (Kuril, Japan, Mariana, Philippine, Tonga)
-    const trenches = [
-      [[156,50],[145,42],[142.5,35],[142,27],[146.5,19],[147.5,14],[144.5,11]],
-      [[127,13],[127.5,7],[127,2]],
-      [[185,-14],[183,-22]],
-    ];
+    // 2. Concentric Crystal Sanctuary & Cathedral Rose Rings
     ctx.save();
-    ctx.strokeStyle = 'rgba(2, 8, 18, 0.78)';
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    trenches.forEach(tr => {
-      ctx.lineWidth = 22;
-      ctx.beginPath();
-      tr.forEach(([lo, la], i) => i ? ctx.lineTo(px(lo), py(la)) : ctx.moveTo(px(lo), py(la)));
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(56, 114, 178, 0.24)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(2, 8, 18, 0.78)';
-    });
-    ctx.restore();
-
-    // 2. Nautical Graticule Grid (5° minor, 10° major, degree ticks, Equator, Tropic, Date Line)
-    ctx.save();
-    for(let lon = 100; lon <= 225; lon += 5){
-      const x = px(lon);
-      const isMajor = lon % 10 === 0;
-      const isIDL = lon === 180;
-      ctx.beginPath();
-      ctx.moveTo(x, 0); ctx.lineTo(x, H);
-      if(isIDL){
-        ctx.setLineDash([12, 8]);
-        ctx.strokeStyle = 'rgba(224, 170, 62, 0.56)';
-        ctx.lineWidth = 2.0;
-      } else {
-        ctx.setLineDash([]);
-        ctx.strokeStyle = isMajor ? 'rgba(92, 162, 232, 0.36)' : 'rgba(92, 162, 232, 0.14)';
-        ctx.lineWidth = isMajor ? 1.3 : 0.7;
-      }
-      ctx.stroke();
-    }
-    for(let lat = -25; lat <= 60; lat += 5){
-      const y = py(lat);
-      const isMajor = lat % 10 === 0;
-      const isEq = lat === 0;
-      ctx.beginPath();
-      ctx.moveTo(0, y); ctx.lineTo(W, y);
-      if(isEq){
-        ctx.setLineDash([10, 6]);
-        ctx.strokeStyle = 'rgba(224, 170, 62, 0.50)';
-        ctx.lineWidth = 1.8;
-      } else {
-        ctx.setLineDash([]);
-        ctx.strokeStyle = isMajor ? 'rgba(92, 162, 232, 0.36)' : 'rgba(92, 162, 232, 0.14)';
-        ctx.lineWidth = isMajor ? 1.3 : 0.7;
-      }
-      ctx.stroke();
-    }
-    // Tropic of Cancer (23.5°N)
-    ctx.setLineDash([6, 8]);
-    ctx.strokeStyle = 'rgba(201, 146, 44, 0.34)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(0, py(23.5)); ctx.lineTo(W, py(23.5)); ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Grid intersection crosshairs (+) every 10°
-    ctx.strokeStyle = 'rgba(130, 194, 255, 0.48)';
-    ctx.lineWidth = 1.2;
-    for(let lon = 100; lon <= 220; lon += 10){
-      for(let lat = -20; lat <= 60; lat += 10){
-        const gx = px(lon), gy = py(lat);
+    [
+      { x: 0.22, y: 0.72, r: 220, col: 'rgba(110, 91, 244, 0.14)' }, // The Cell seal
+      { x: 0.56, y: 0.42, r: 260, col: 'rgba(255, 167, 202, 0.12)' }, // Cathedral rose window
+      { x: 0.84, y: 0.26, r: 240, col: 'rgba(118, 214, 209, 0.14)' }, // Prism Radiance dome
+    ].forEach(ring => {
+      for(let k = 1; k <= 4; k++){
+        ctx.strokeStyle = ring.col;
+        ctx.lineWidth = k === 1 ? 2.2 : 1.1;
         ctx.beginPath();
-        ctx.moveTo(gx - 5, gy); ctx.lineTo(gx + 5, gy);
-        ctx.moveTo(gx, gy - 5); ctx.lineTo(gx, gy + 5);
+        ctx.arc(c.width * ring.x, c.height * ring.y, ring.r * (k * 0.34), 0, Math.PI * 2);
         ctx.stroke();
       }
-    }
-
-    // Coordinate degree annotations
-    ctx.font = '600 13px "JetBrains Mono", ui-monospace, monospace';
-    ctx.fillStyle = 'rgba(155, 206, 255, 0.60)';
-    for(let lon = 110; lon <= 220; lon += 20){
-      const lbl = lon === 180 ? '180° IDL' : (lon > 180 ? `${360 - lon}°W` : `${lon}°E`);
-      ctx.fillText(lbl, px(lon) + 5, 22);
-      ctx.fillText(lbl, px(lon) + 5, H - 12);
-    }
-    for(let lat = -20; lat <= 50; lat += 10){
-      const lbl = lat === 0 ? '0° EQ' : (lat > 0 ? `${lat}°N` : `${-lat}°S`);
-      ctx.fillText(lbl, 12, py(lat) - 6);
-    }
-    ctx.restore();
-
-    // 3. Bathymetric Coastal Shelves around Landmasses
-    function tracePoly(pts){
-      ctx.beginPath();
-      pts.forEach(([lo, la], i) => i ? ctx.lineTo(px(lo), py(la)) : ctx.moveTo(px(lo), py(la)));
-      ctx.closePath();
-    }
-
-    ctx.save();
-    ctx.lineJoin = 'round';
-    LAND_POLYGONS.forEach(p => {
-      tracePoly(p.pts);
-      ctx.strokeStyle = 'rgba(44, 108, 172, 0.26)';
-      ctx.lineWidth = 26;
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(72, 145, 214, 0.34)';
-      ctx.lineWidth = 11;
-      ctx.stroke();
     });
     ctx.restore();
 
-    // Bathymetric rings around island chains & campaign waypoints
-    ctx.save();
-    ISLAND_CHAINS.forEach(([lo, la]) => {
-      const x = px(lo), y = py(la);
-      ctx.strokeStyle = 'rgba(76, 148, 220, 0.34)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(201, 146, 44, 0.45)';
-      ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.stroke();
-    });
-    ctx.restore();
-
-    // 4. Topographic Hatch Pattern for Landmasses
-    const patCanvas = document.createElement('canvas');
-    patCanvas.width = 14; patCanvas.height = 14;
-    const pctx = patCanvas.getContext('2d');
-    pctx.strokeStyle = 'rgba(224, 170, 62, 0.38)';
-    pctx.lineWidth = 1.3;
-    pctx.beginPath();
-    pctx.moveTo(0, 14); pctx.lineTo(14, 0);
-    pctx.moveTo(-7, 7); pctx.lineTo(7, -7);
-    pctx.moveTo(7, 21); pctx.lineTo(21, 7);
-    pctx.stroke();
-    const hatchPattern = ctx.createPattern(patCanvas, 'repeat');
-
-    LAND_POLYGONS.forEach(p => {
-      ctx.save();
-      tracePoly(p.pts);
-      ctx.fillStyle = '#574a2f';
-      ctx.fill();
-      ctx.clip();
-      ctx.fillStyle = hatchPattern;
-      ctx.fillRect(0, 0, W, H);
-      ctx.restore();
-
-      // Double archival coastline stroke (#2c4a70 outer + #e0aa3e inner gold)
-      ctx.save();
-      ctx.lineJoin = 'round';
-      tracePoly(p.pts);
-      ctx.strokeStyle = 'rgba(6, 16, 32, 0.88)';
-      ctx.lineWidth = 5.2;
-      ctx.stroke();
-      ctx.strokeStyle = '#3b6ea5';
-      ctx.lineWidth = 3.2;
-      ctx.stroke();
-      ctx.strokeStyle = '#e0aa3e';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-      ctx.restore();
-    });
-
-    // Draw small island chain coral/land dots
-    ISLAND_CHAINS.forEach(([lo, la]) => {
-      const x = px(lo), y = py(la);
-      ctx.fillStyle = '#6c5a37';
-      ctx.strokeStyle = '#e0aa3e';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(x, y, 4.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    });
-
-    // 5. Dashed WWII Defensive Perimeter & Naval Shipping Lanes
-    ctx.save();
-    ctx.setLineDash([14, 9]);
-    ctx.strokeStyle = 'rgba(222, 112, 74, 0.62)';
-    ctx.lineWidth = 2.3;
-    ctx.beginPath();
-    PERIMETER_LINE.forEach(([lo, la], i) => i ? ctx.lineTo(px(lo), py(la)) : ctx.moveTo(px(lo), py(la)));
-    ctx.stroke();
-
-    ctx.setLineDash([6, 8]);
-    ctx.strokeStyle = 'rgba(118, 186, 248, 0.40)';
-    ctx.lineWidth = 1.5;
-    const lanes = [
-      [[202.0,21.3],[182.6,28.2],[166.6,19.3],[145.7,15.2]],
-      [[202.0,21.3],[173.0,1.4],[160.1,-9.6],[148.0,-15.0]],
-    ];
-    lanes.forEach(lane => {
-      ctx.beginPath();
-      lane.forEach(([lo, la], i) => i ? ctx.lineTo(px(lo), py(la)) : ctx.moveTo(px(lo), py(la)));
-      ctx.stroke();
-    });
-    ctx.restore();
-
-    // 6. Archival Nautical Compass Roses (2 strategic positions)
-    function drawCompassRose(lon, lat, radius){
-      const cx = px(lon), cy = py(lat);
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.strokeStyle = 'rgba(224, 170, 62, 0.56)';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, 0, radius * 0.78, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(118, 186, 248, 0.36)';
-      ctx.beginPath(); ctx.arc(0, 0, radius * 1.14, 0, Math.PI * 2); ctx.stroke();
-
-      for(let i = 0; i < 32; i++){
-        const a = (i / 32) * Math.PI * 2;
-        const r1 = i % 8 === 0 ? radius * 0.22 : (i % 4 === 0 ? radius * 0.56 : radius * 0.80);
-        const r2 = i % 8 === 0 ? radius * 1.12 : radius * 0.96;
-        ctx.strokeStyle = i % 8 === 0 ? 'rgba(224, 170, 62, 0.78)' : 'rgba(130, 194, 255, 0.48)';
-        ctx.lineWidth = i % 8 === 0 ? 1.8 : 1.0;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
-        ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
-        ctx.stroke();
-      }
-      for(let k = 0; k < 4; k++){
-        ctx.save();
-        ctx.rotate((k * Math.PI) / 2);
-        ctx.fillStyle = 'rgba(224, 170, 62, 0.62)';
-        ctx.beginPath();
-        ctx.moveTo(0, -radius * 0.78);
-        ctx.lineTo(radius * 0.09, -radius * 0.14);
-        ctx.lineTo(0, 0);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-      ctx.font = '700 15px "JetBrains Mono", ui-monospace, monospace';
-      ctx.fillStyle = 'rgba(246, 211, 122, 0.88)';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('N', 0, -radius * 1.27);
-      ctx.fillText('S', 0,  radius * 1.27);
-      ctx.fillText('E',  radius * 1.27, 0);
-      ctx.fillText('W', -radius * 1.27, 0);
-      ctx.restore();
+    // 3. Coordinate Crystal Grid
+    ctx.strokeStyle = 'rgba(138, 91, 244, 0.14)';
+    ctx.lineWidth = 1;
+    for(let gx = 0; gx <= 16; gx++){
+      const x = (gx / 16) * c.width;
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke();
     }
-    drawCompassRose(192.0, 11.5, 62);
-    drawCompassRose(134.5, 19.5, 52);
+    for(let gy = 0; gy <= 8; gy++){
+      const y = (gy / 8) * c.height;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke();
+    }
 
-    // 7. Cartographic Sea, Region & Waypoint Labels
-    ctx.save();
+    // 4. Waypoint Labels on Chart
+    ctx.font = 'bold 20px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.font = '700 22px "JetBrains Mono", ui-monospace, monospace';
-    ctx.fillStyle = 'rgba(130, 194, 255, 0.34)';
-    ctx.fillText('NORTH PACIFIC OCEAN', px(176), py(32));
-    ctx.fillText('CENTRAL PACIFIC', px(180), py(10));
-    ctx.font = '700 18px "JetBrains Mono", ui-monospace, monospace';
-    ctx.fillText('PHILIPPINE SEA', px(134), py(15));
-    ctx.fillText('CORAL SEA', px(153), py(-16));
-
-    ctx.font = '700 16px "JetBrains Mono", ui-monospace, monospace';
-    ctx.fillStyle = 'rgba(246, 224, 168, 0.78)';
-    LAND_POLYGONS.forEach(p => {
-      if(p.name){
-        ctx.fillText(p.name, px(p.lx), py(p.ly));
-      }
+    BIJOU_WAYPOINTS.forEach(wp => {
+      const u = wp.pos[0] / PLANE_W + 0.5;
+      const v = wp.pos[2] / PLANE_D + 0.5;
+      const px = u * c.width;
+      const py = v * c.height;
+      ctx.fillStyle = 'rgba(245, 243, 252, 0.38)';
+      ctx.fillText(wp.name, px, py + 34);
     });
-
-    // Historical Campaign Waypoint Markers & Labels
-    ctx.font = '700 13px "JetBrains Mono", ui-monospace, monospace';
-    CAMPAIGN_WAYPOINTS.forEach(wp => {
-      const wx = px(wp.lon), wy = py(wp.lat);
-      ctx.strokeStyle = 'rgba(224, 170, 62, 0.88)';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.arc(wx, wy, 10, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(wx - 14, wy); ctx.lineTo(wx + 14, wy);
-      ctx.moveTo(wx, wy - 14); ctx.lineTo(wx, wy + 14);
-      ctx.stroke();
-
-      ctx.fillStyle = 'rgba(7, 20, 38, 0.82)';
-      const tw = ctx.measureText(wp.name).width + 12;
-      ctx.fillRect(wx + 13, wy - 10, tw, 18);
-      ctx.strokeStyle = 'rgba(224, 170, 62, 0.50)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(wx + 13, wy - 10, tw, 18);
-      ctx.fillStyle = '#f6d37a';
-      ctx.textAlign = 'left';
-      ctx.fillText(wp.name, wx + 19, wy + 3);
-    });
-    ctx.restore();
 
     return c;
   }
 
-  const mapCanvas = createPacificMapCanvas();
+  const mapCanvas = createSanctuaryMapCanvas();
 
   function initFallback2D(){
     const ctx = canvas.getContext('2d');
     if(!ctx) return;
-    const wpWorld = CAMPAIGN_WAYPOINTS.map(w => lonLatToWorld(w.lon, w.lat, 0));
-    let camX = wpWorld[activeIdx][0];
-    let camZ = wpWorld[activeIdx][2];
     const startTime = performance.now();
+    let camX = BIJOU_WAYPOINTS[activeIdx].pos[0];
+    let camZ = BIJOU_WAYPOINTS[activeIdx].pos[2];
 
     function resize(){
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(innerWidth * dpr));
-      canvas.height = Math.max(1, Math.round(innerHeight * dpr));
+      canvas.width = Math.max(1, Math.floor(innerWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(innerHeight * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resize();
@@ -4881,67 +4544,58 @@ try {
       rafId = 0;
       if(isPaused()) return;
       const t = (now - startTime) * 0.001;
-      const target = wpWorld[activeIdx];
+      const target = BIJOU_WAYPOINTS[activeIdx].pos;
       camX += (target[0] - camX) * 0.06;
       camZ += (target[2] - camZ) * 0.06;
 
       const w = innerWidth, h = innerHeight;
-      ctx.fillStyle = '#071426';
+      ctx.fillStyle = '#110d22';
       ctx.fillRect(0, 0, w, h);
 
-      // Draw zoomed/panned slice of the 2048x1024 Pacific cartography texture
-      const zoom = 1.65;
-      const [u, v] = [camX / PLANE_W + 0.5, camZ / PLANE_D + 0.5];
+      const zoom = 1.6;
+      const u = camX / PLANE_W + 0.5, v = camZ / PLANE_D + 0.5;
       const sw = mapCanvas.width / zoom;
       const sh = sw * (h / w);
-      const sx = Math.max(0, Math.min(mapCanvas.width - sw, u * mapCanvas.width - sw * 0.5 - mouseX * 35));
-      const sy = Math.max(0, Math.min(mapCanvas.height - sh, v * mapCanvas.height - sh * 0.5 - mouseY * 22));
+      const sx = Math.max(0, Math.min(mapCanvas.width - sw, u * mapCanvas.width - sw * 0.5 - mouseX * 30));
+      const sy = Math.max(0, Math.min(mapCanvas.height - sh, v * mapCanvas.height - sh * 0.5 - mouseY * 20));
       ctx.drawImage(mapCanvas, sx, sy, sw, sh, 0, 0, w, h);
 
-      const toScreen = (lon, lat) => {
-        const [wu, wv] = lonLatToUV(lon, lat);
-        const mx = wu * mapCanvas.width, my = wv * mapCanvas.height;
+      const toScreen = (pos) => {
+        const mx = (pos[0] / PLANE_W + 0.5) * mapCanvas.width;
+        const my = (pos[2] / PLANE_D + 0.5) * mapCanvas.height;
         return [((mx - sx) / sw) * w, ((my - sy) / sh) * h];
       };
 
-      // Campaign arcs
-      for(let i = 0; i < CAMPAIGN_WAYPOINTS.length - 1; i++){
-        const a = CAMPAIGN_WAYPOINTS[i], b = CAMPAIGN_WAYPOINTS[i + 1];
-        const [ax, ay] = toScreen(a.lon, a.lat);
-        const [bx, by] = toScreen(b.lon, b.lat);
-        const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5 - 48;
+      for(let i = 0; i < BIJOU_WAYPOINTS.length - 1; i++){
+        const [ax, ay] = toScreen(BIJOU_WAYPOINTS[i].pos);
+        const [bx, by] = toScreen(BIJOU_WAYPOINTS[i + 1].pos);
+        const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5 - 42;
         ctx.save();
-        ctx.strokeStyle = i < activeIdx ? '#f0be54' : 'rgba(92, 162, 232, 0.55)';
-        ctx.lineWidth = i < activeIdx ? 4.2 : 2.0;
+        ctx.strokeStyle = i < activeIdx ? '#ffa7ca' : 'rgba(118, 214, 209, 0.45)';
+        ctx.lineWidth = i < activeIdx ? 4 : 2;
         if(i >= activeIdx) ctx.setLineDash([8, 6]);
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(mx, my, bx, by); ctx.stroke();
         ctx.restore();
       }
 
-      // Active radar sweep & rings
-      const curr = CAMPAIGN_WAYPOINTS[activeIdx];
-      const [rx, ry] = toScreen(curr.lon, curr.lat);
+      const [rx, ry] = toScreen(BIJOU_WAYPOINTS[activeIdx].pos);
       ctx.save();
-      [34, 62, 92].forEach((r, ri) => {
-        ctx.strokeStyle = `rgba(224, 170, 62, ${0.75 - ri * 0.18})`;
-        ctx.lineWidth = ri === 0 ? 2 : 1.3;
+      [32, 58, 86].forEach((r, ri) => {
+        ctx.strokeStyle = `rgba(138, 91, 244, ${0.72 - ri * 0.18})`;
+        ctx.lineWidth = ri === 0 ? 2 : 1.2;
         ctx.beginPath(); ctx.arc(rx, ry, r, 0, Math.PI * 2); ctx.stroke();
       });
-      const ang = t * 1.4;
-      ctx.fillStyle = 'rgba(224, 170, 62, 0.24)';
-      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.arc(rx, ry, 92, ang, ang + 0.85); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#f6d37a';
+      const ang = t * 1.3;
+      ctx.strokeStyle = '#ffa7ca';
       ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + Math.cos(ang + 0.85) * 92, ry + Math.sin(ang + 0.85) * 92); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + Math.cos(ang) * 86, ry + Math.sin(ang) * 86); ctx.stroke();
       ctx.restore();
 
       rafId = requestAnimationFrame(draw);
     }
 
-    window.__setThreeStage = function(idx){
-      activeIdx = Math.max(0, Math.min(7, Number(idx) || 0));
-    };
-    window.__threeStageDebug = () => ({ backend: '2d-fallback', activeIdx, ready: true });
+    window.__setThreeStage = idx => { activeIdx = Math.max(0, Math.min(7, Number(idx) || 0)); };
+    window.__threeStageDebug = () => ({ backend: '2d-fallback', theme: 'koseki-bijou-journey', activeIdx, ready: true });
     if(!isPaused()) rafId = requestAnimationFrame(draw);
     addEventListener('swiss-low-power-change', () => {
       if(!isPaused() && !rafId) rafId = requestAnimationFrame(draw);
@@ -4952,12 +4606,7 @@ try {
     if(!THREE || !THREE.WebGLRenderer) return false;
     let renderer;
     try{
-      renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: true,
-        alpha: true,
-        powerPreference: 'low-power'
-      });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
     } catch(e){
       return false;
     }
@@ -4966,12 +4615,18 @@ try {
     renderer.setSize(innerWidth, innerHeight, false);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x061325);
-    scene.fog = new THREE.FogExp2(0x061325, 0.0052);
+    scene.background = new THREE.Color(0x110d22);
+    scene.fog = new THREE.FogExp2(0x110d22, 0.0068);
 
-    const camera = new THREE.PerspectiveCamera(45, innerWidth / Math.max(1, innerHeight), 0.1, 320);
+    const camera = new THREE.PerspectiveCamera(44, innerWidth / Math.max(1, innerHeight), 0.1, 320);
 
-    // ---- 1. 3D WWII Pacific Tactical Map Plane ----
+    // Koseki Bijou Official Hololive Color Palette
+    const BIJOU_VIOLET = new THREE.Color(0x6e5bf4);
+    const BIJOU_LILAC  = new THREE.Color(0x8a5bf4);
+    const BIJOU_ROSE   = new THREE.Color(0xffa7ca);
+    const BIJOU_PRISM  = new THREE.Color(0x76d6d1);
+
+    // ---- 1. Sanctuary Floor Chart + Grid ----
     const mapTex = new THREE.CanvasTexture(mapCanvas);
     mapTex.colorSpace = THREE.SRGBColorSpace;
     mapTex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
@@ -4981,317 +4636,203 @@ try {
 
     const mapGeo = new THREE.PlaneGeometry(PLANE_W, PLANE_D, 1, 1);
     mapGeo.rotateX(-Math.PI / 2);
-    const mapMat = new THREE.MeshBasicMaterial({ map: mapTex });
-    const mapMesh = new THREE.Mesh(mapGeo, mapMat);
+    const mapMesh = new THREE.Mesh(mapGeo, new THREE.MeshBasicMaterial({ map: mapTex }));
+    mapMesh.position.y = -0.5;
     scene.add(mapMesh);
 
-    // Subtle elevated 3D tactical grid overlay hovering slightly above map plane
-    const gridHelper = new THREE.GridHelper(PLANE_W, 28, 0x3b6ea5, 0x1a3f6b);
-    gridHelper.position.y = 0.04;
+    const gridHelper = new THREE.GridHelper(PLANE_W, 30, 0x6e5bf4, 0x221a47);
+    gridHelper.position.y = -0.44;
     gridHelper.material.transparent = true;
-    gridHelper.material.opacity = 0.22;
+    gridHelper.material.opacity = 0.24;
     scene.add(gridHelper);
 
-    // ---- 2. 8 Historical Island-Hopping Campaign Waypoints ----
-    const COLOR_GOLD = new THREE.Color(0xf0be54);
-    const COLOR_GOLD_GLOW = new THREE.Color(0xe0aa3e);
-    const COLOR_CYAN = new THREE.Color(0x5ba3e8);
-
-    const waypoints = CAMPAIGN_WAYPOINTS.map(w => {
-      const [wx, , wz] = lonLatToWorld(w.lon, w.lat, 0);
-      return new THREE.Vector3(wx, 0.25, wz);
-    });
-
+    // ---- 2. 8 Ascending Crystal Lore Landmarks ----
+    const waypoints = BIJOU_WAYPOINTS.map(w => new THREE.Vector3(...w.pos));
     const waypointNodes = [];
+
     waypoints.forEach((wp, i) => {
       const group = new THREE.Group();
-      group.position.set(wp.x, 0, wp.z);
+      group.position.copy(wp);
 
-      // Bathymetric / topographic island marker cone
-      const islandGeo = new THREE.ConeGeometry(1.45, 1.35, 6);
-      const islandMat = new THREE.MeshBasicMaterial({
-        color: i <= activeIdx ? 0xc9922c : 0x2c5c94,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.78
+      // Amethyst Spire / Pillar (rises higher as Bijou ascends toward freedom)
+      const spireH = 1.6 + i * 0.22;
+      const spireMat = new THREE.MeshBasicMaterial({
+        color: i <= activeIdx ? BIJOU_LILAC : BIJOU_PRISM,
+        wireframe: true, transparent: true, opacity: 0.72
       });
-      const island = new THREE.Mesh(islandGeo, islandMat);
-      island.position.y = 0.65;
-      island.rotation.y = i * 0.65;
-      group.add(island);
+      const spire = new THREE.Mesh(new THREE.ConeGeometry(1.35, spireH, 5), spireMat);
+      spire.position.y = spireH * 0.45;
+      spire.rotation.y = i * 0.7;
+      group.add(spire);
 
-      // Sea-level target ring
-      const ringGeo = new THREE.RingGeometry(1.75, 2.05, 36);
+      // Target Crown Ring at waypoint base
+      const ringGeo = new THREE.RingGeometry(1.7, 2.02, 36);
       ringGeo.rotateX(-Math.PI / 2);
       const ringMat = new THREE.MeshBasicMaterial({
-        color: i <= activeIdx ? COLOR_GOLD : COLOR_CYAN,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.9
+        color: i <= activeIdx ? BIJOU_ROSE : BIJOU_PRISM,
+        side: THREE.DoubleSide, transparent: true, opacity: 0.88
       });
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.position.y = 0.08;
       group.add(ring);
 
-      // Command beacon octahedron floating above island
-      const beaconGeo = new THREE.OctahedronGeometry(0.62, 0);
-      const beaconMat = new THREE.MeshBasicMaterial({
-        color: i <= activeIdx ? COLOR_GOLD : COLOR_CYAN,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.95
+      // Orbiting Faceted Jewel Beacon above each stage
+      const gemMat = new THREE.MeshBasicMaterial({
+        color: i <= activeIdx ? BIJOU_ROSE : BIJOU_PRISM,
+        wireframe: true, transparent: true, opacity: 0.92
       });
-      const beacon = new THREE.Mesh(beaconGeo, beaconMat);
-      beacon.position.y = 1.9;
-      group.add(beacon);
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.68, 0), gemMat);
+      gem.scale.set(0.76, 1.4, 0.76);
+      gem.position.y = spireH + 1.05;
+      group.add(gem);
 
-      const coreGeo = new THREE.OctahedronGeometry(0.32, 0);
       const coreMat = new THREE.MeshBasicMaterial({
-        color: i <= activeIdx ? COLOR_GOLD : COLOR_CYAN,
-        transparent: true,
-        opacity: 0.95
+        color: i <= activeIdx ? BIJOU_LILAC : BIJOU_PRISM,
+        transparent: true, opacity: 0.92
       });
-      const core = new THREE.Mesh(coreGeo, coreMat);
-      core.position.y = 1.9;
+      const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.35, 0), coreMat);
+      core.scale.set(0.76, 1.4, 0.76);
+      core.position.y = spireH + 1.05;
       group.add(core);
 
       scene.add(group);
-      waypointNodes.push({ group, island, islandMat, ring, ringMat, beacon, beaconMat, core, coreMat });
+      waypointNodes.push({ group, spire, spireMat, ring, ringMat, gem, gemMat, core, coreMat, baseGemY: spireH + 1.05 });
     });
 
-    // ---- 3. Thick Glowing 3D TubeGeometry + Dashed Campaign Advance Arcs ----
+    // ---- 3. 7 Progressive Glowing Crystal Arcs Connecting Stages 0 -> 7 ----
     const legArcs = [];
     const legCurves = [];
     for(let i = 0; i < waypoints.length - 1; i++){
-      const start = waypoints[i].clone().setY(0.5);
-      const end = waypoints[i + 1].clone().setY(0.5);
+      const start = waypoints[i].clone().add(new THREE.Vector3(0, 0.6, 0));
+      const end = waypoints[i + 1].clone().add(new THREE.Vector3(0, 0.6, 0));
       const dist = start.distanceTo(end);
       const mid = start.clone().lerp(end, 0.5);
-      mid.y = Math.min(11.5, 3.8 + dist * 0.16);
+      mid.y += Math.min(9.5, 3.2 + dist * 0.14);
 
       const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
       legCurves.push(curve);
 
-      // Core 3D TubeGeometry arc
-      const tubeGeo = new THREE.TubeGeometry(curve, 48, 0.24, 8, false);
       const tubeMat = new THREE.MeshBasicMaterial({
-        color: i < activeIdx ? COLOR_GOLD : COLOR_CYAN,
-        transparent: true,
-        opacity: i < activeIdx ? 0.96 : 0.42
+        color: i < activeIdx ? BIJOU_ROSE : BIJOU_PRISM,
+        transparent: true, opacity: i < activeIdx ? 0.92 : 0.36
       });
-      const tubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
+      const tubeMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.22, 8, false), tubeMat);
       scene.add(tubeMesh);
 
-      // Outer luminous glow tube
-      const glowGeo = new THREE.TubeGeometry(curve, 48, 0.56, 8, false);
       const glowMat = new THREE.MeshBasicMaterial({
-        color: i < activeIdx ? COLOR_GOLD_GLOW : COLOR_CYAN,
-        transparent: true,
-        opacity: i < activeIdx ? 0.30 : 0.10,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
+        color: i < activeIdx ? BIJOU_LILAC : BIJOU_PRISM,
+        transparent: true, opacity: i < activeIdx ? 0.30 : 0.10,
+        blending: THREE.AdditiveBlending, depthWrite: false
       });
-      const glowMesh = new THREE.Mesh(glowGeo, glowMat);
+      const glowMesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, 0.52, 8, false), glowMat);
       scene.add(glowMesh);
 
-      // Dashed tactical naval advance arc slightly above tube
-      const pts = curve.getPoints(56).map(p => p.clone().setY(p.y + 0.42));
-      const dashGeo = new THREE.BufferGeometry().setFromPoints(pts);
+      const pts = curve.getPoints(36);
       const dashMat = new THREE.LineDashedMaterial({
-        color: i < activeIdx ? 0xffe49c : 0x8cc6ff,
-        dashSize: 1.4,
-        gapSize: 0.9,
-        transparent: true,
-        opacity: i < activeIdx ? 0.92 : 0.45
+        color: i < activeIdx ? 0xffd1e6 : 0x9cf0ec,
+        dashSize: 0.9, gapSize: 0.6, transparent: true, opacity: i < activeIdx ? 0.9 : 0.45
       });
-      const dashLine = new THREE.Line(dashGeo, dashMat);
+      const dashLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), dashMat);
       dashLine.computeLineDistances();
       scene.add(dashLine);
 
-      legArcs.push({ tubeMesh, tubeMat, glowMesh, glowMat, dashLine, dashMat });
+      legArcs.push({ tubeMat, glowMat, dashMat });
     }
 
-    // ---- 4. Animated 3D Task-Force Chevron / Arrow Indicators ----
-    function createChevronGeometry(){
-      const shape = new THREE.Shape();
-      shape.moveTo(0, 1.35);
-      shape.lineTo(0.85, -0.75);
-      shape.lineTo(0, -0.25);
-      shape.lineTo(-0.85, -0.75);
-      shape.closePath();
-      const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.24, bevelEnabled: false });
-      geo.rotateX(Math.PI / 2);
-      geo.center();
-      return geo;
-    }
-
-    const chevronGeo = createChevronGeometry();
-    const CHEVRON_COUNT = 4;
-    const taskForceChevrons = [];
-    for(let c = 0; c < CHEVRON_COUNT; c++){
+    // ---- 4. Moving 3D Prism Shards Traveling Along Unlocked Route ----
+    const prismTravelers = [];
+    for(let k = 0; k < 5; k++){
       const mat = new THREE.MeshBasicMaterial({
-        color: 0xffe394,
-        transparent: true,
-        opacity: 0.95,
-        side: THREE.DoubleSide
+        color: k % 2 === 0 ? BIJOU_ROSE : BIJOU_PRISM,
+        transparent: true, opacity: 0.92
       });
-      const mesh = new THREE.Mesh(chevronGeo, mat);
-      const halo = new THREE.Mesh(
-        chevronGeo,
-        new THREE.MeshBasicMaterial({
-          color: 0xe0aa3e,
-          transparent: true,
-          opacity: 0.35,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        })
-      );
-      halo.scale.setScalar(1.45);
-      mesh.add(halo);
+      const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), mat);
+      mesh.scale.set(0.65, 1.5, 0.65);
       scene.add(mesh);
-      taskForceChevrons.push({ mesh, mat, offset: c / CHEVRON_COUNT });
+      prismTravelers.push({ mesh, mat, offset: k / 5 });
     }
 
-    // ---- 5. 3D Rotating Tactical Radar Sweep Wedge + Concentric Range Rings ----
-    const radarGroup = new THREE.Group();
-    radarGroup.position.set(waypoints[activeIdx].x, 0.12, waypoints[activeIdx].z);
-    scene.add(radarGroup);
-
-    const RADAR_MAX_R = 8.4;
-    [3.2, 5.8, RADAR_MAX_R].forEach((r, ri) => {
-      const rGeo = new THREE.RingGeometry(r - 0.12, r + 0.08, 64);
+    // ---- 5. Active Stage Prism Crown Scanner + Rising Radiance Pulse Ring ----
+    const scannerGroup = new THREE.Group();
+    [2.8, 5.2, 7.6].forEach((r, ri) => {
+      const rGeo = new THREE.RingGeometry(r - 0.1, r + 0.08, 64);
       rGeo.rotateX(-Math.PI / 2);
-      const rMesh = new THREE.Mesh(
-        rGeo,
-        new THREE.MeshBasicMaterial({
-          color: ri === 2 ? 0xf0be54 : 0xe0aa3e,
-          side: THREE.DoubleSide,
-          transparent: true,
-          opacity: ri === 2 ? 0.82 : 0.56
-        })
-      );
-      radarGroup.add(rMesh);
+      const rMat = new THREE.MeshBasicMaterial({
+        color: ri === 1 ? BIJOU_ROSE : BIJOU_LILAC,
+        side: THREE.DoubleSide, transparent: true, opacity: 0.52 - ri * 0.12
+      });
+      scannerGroup.add(new THREE.Mesh(rGeo, rMat));
     });
-
-    // Cardinal & 16-point compass ticks
-    const tickPts = [];
-    for(let a = 0; a < 16; a++){
-      const ang = (a / 16) * Math.PI * 2;
-      const rIn = a % 4 === 0 ? 6.6 : 7.6;
-      const rOut = 9.0;
-      tickPts.push(new THREE.Vector3(Math.cos(ang) * rIn, 0.04, Math.sin(ang) * rIn));
-      tickPts.push(new THREE.Vector3(Math.cos(ang) * rOut, 0.04, Math.sin(ang) * rOut));
-    }
-    const compassTicks = new THREE.LineSegments(
-      new THREE.BufferGeometry().setFromPoints(tickPts),
-      new THREE.LineBasicMaterial({ color: 0xf6d37a, transparent: true, opacity: 0.85 })
-    );
-    radarGroup.add(compassTicks);
-
-    // Rotating radar sweep wedge + bright leading arm
-    const sweepGroup = new THREE.Group();
-    const sweepWedgeGeo = new THREE.CircleGeometry(RADAR_MAX_R, 36, 0, Math.PI * 0.38);
-    sweepWedgeGeo.rotateX(-Math.PI / 2);
-    const sweepMesh = new THREE.Mesh(
-      sweepWedgeGeo,
-      new THREE.MeshBasicMaterial({
-        color: 0xf0be54,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.26,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    );
-    sweepMesh.position.y = 0.05;
-    sweepGroup.add(sweepMesh);
-
-    const armGeo = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(0, 0.08, 0),
-      new THREE.Vector3(RADAR_MAX_R, 0.08, 0)
-    ]);
-    const sweepArm = new THREE.Line(
-      armGeo,
-      new THREE.LineBasicMaterial({ color: 0xfff0b8, transparent: true, opacity: 0.95 })
-    );
-    sweepGroup.add(sweepArm);
-    radarGroup.add(sweepGroup);
-
-    // Vertical command beacon beam + expanding pulse ring
-    const beamMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.08, 0.32, 11.0, 16, 1, true),
-      new THREE.MeshBasicMaterial({
-        color: 0xf0be54,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.34,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    );
-    beamMesh.position.y = 5.5;
-    radarGroup.add(beamMesh);
-
-    const pulseRingGeo = new THREE.RingGeometry(1.5, 1.78, 36);
+    const pulseRingGeo = new THREE.RingGeometry(1.4, 1.7, 36);
     pulseRingGeo.rotateX(-Math.PI / 2);
     const pulseRingMat = new THREE.MeshBasicMaterial({
-      color: 0xf6d37a,
-      side: THREE.DoubleSide,
-      transparent: true,
-      opacity: 0.85
+      color: BIJOU_ROSE, side: THREE.DoubleSide, transparent: true, opacity: 0.72
     });
     const pulseRing = new THREE.Mesh(pulseRingGeo, pulseRingMat);
-    radarGroup.add(pulseRing);
+    scannerGroup.add(pulseRing);
+    scene.add(scannerGroup);
 
-    // ---- 6. Smooth Camera Flight State ----
-    function getCameraTargetForStage(stageIdx){
-      const cfg = CAMPAIGN_WAYPOINTS[stageIdx];
-      const wp = waypoints[stageIdx];
-      const lookTarget = new THREE.Vector3(
-        wp.x + cfg.lookOff[0],
-        cfg.lookOff[1],
-        wp.z + cfg.lookOff[2]
-      );
-      const camPos = new THREE.Vector3(
-        wp.x + cfg.camOff[0],
-        cfg.camOff[1],
-        wp.z + cfg.camOff[2]
-      );
-      return { lookTarget, camPos };
+    // Subtle Stardust Particles
+    const P_COUNT = 180;
+    const pPos = new Float32Array(P_COUNT * 3);
+    for(let i = 0; i < P_COUNT; i++){
+      pPos[i * 3 + 0] = (Math.sin(i * 12.9898) * 43758.5453 % 1) * 140 - 70;
+      pPos[i * 3 + 1] = Math.abs(Math.sin(i * 78.233) * 43758.5453 % 1) * 24 + 0.5;
+      pPos[i * 3 + 2] = (Math.sin(i * 39.425) * 43758.5453 % 1) * 90 - 45;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    const pMat = new THREE.PointsMaterial({
+      color: BIJOU_PRISM, size: 0.24, transparent: true, opacity: 0.45,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    scene.add(new THREE.Points(pGeo, pMat));
+
+    function getCameraTargetForStage(idx){
+      const cfg = BIJOU_WAYPOINTS[idx];
+      const wp = waypoints[idx];
+      return {
+        lookTarget: new THREE.Vector3(wp.x + cfg.lookOff[0], wp.y + cfg.lookOff[1], wp.z + cfg.lookOff[2]),
+        camPos: new THREE.Vector3(wp.x + cfg.camOff[0], wp.y + cfg.camOff[1], wp.z + cfg.camOff[2]),
+      };
     }
 
-    const initialTargets = getCameraTargetForStage(activeIdx);
-    const currentLook = initialTargets.lookTarget.clone();
-    const targetLook = initialTargets.lookTarget.clone();
-    const currentCamBase = initialTargets.camPos.clone();
-    const targetCamBase = initialTargets.camPos.clone();
-    const currentRadarPos = new THREE.Vector3(waypoints[activeIdx].x, 0.12, waypoints[activeIdx].z);
+    const initTargets = getCameraTargetForStage(activeIdx);
+    const currentLook = initTargets.lookTarget.clone();
+    const targetLook  = initTargets.lookTarget.clone();
+    const currentCamBase = initTargets.camPos.clone();
+    const targetCamBase  = initTargets.camPos.clone();
+    const currentScannerPos = waypoints[activeIdx].clone().add(new THREE.Vector3(0, 0.12, 0));
 
     function applyStageVisuals(stageIdx, snap = false){
+      const isDark = (stageIdx === 0 || stageIdx === 7);
+      const dim = isDark ? 1.0 : 0.54;
+
       waypointNodes.forEach((n, i) => {
-        const reached = i <= stageIdx;
-        const isCurr = i === stageIdx;
-        n.islandMat.color.setHex(reached ? 0xe0aa3e : 0x2c5c94);
-        n.islandMat.opacity = isCurr ? 0.92 : (reached ? 0.72 : 0.45);
-        n.ringMat.color.copy(reached ? COLOR_GOLD : COLOR_CYAN);
-        n.ringMat.opacity = isCurr ? 0.98 : (reached ? 0.80 : 0.42);
-        n.beaconMat.color.copy(reached ? COLOR_GOLD : COLOR_CYAN);
-        n.coreMat.color.copy(reached ? COLOR_GOLD : COLOR_CYAN);
-        const s = isCurr ? 1.38 : (reached ? 1.08 : 0.9);
-        n.beacon.scale.setScalar(s);
-        n.core.scale.setScalar(s);
+        const done = i <= stageIdx;
+        const curr = i === stageIdx;
+        n.spireMat.color.copy(done ? BIJOU_LILAC : BIJOU_PRISM);
+        n.spireMat.opacity = (curr ? 0.92 : (done ? 0.72 : 0.36)) * dim;
+        n.ringMat.color.copy(done ? BIJOU_ROSE : BIJOU_PRISM);
+        n.ringMat.opacity = (curr ? 0.95 : (done ? 0.75 : 0.35)) * dim;
+        n.gemMat.color.copy(done ? BIJOU_ROSE : BIJOU_PRISM);
+        n.gemMat.opacity = (curr ? 0.98 : (done ? 0.78 : 0.38)) * dim;
+        n.coreMat.color.copy(done ? BIJOU_LILAC : BIJOU_PRISM);
+        n.coreMat.opacity = (curr ? 0.96 : (done ? 0.72 : 0.32)) * dim;
       });
 
       legArcs.forEach((l, i) => {
         const completed = i < stageIdx;
         const isLead = i === stageIdx;
-        l.tubeMat.color.copy(completed ? COLOR_GOLD : COLOR_CYAN);
-        l.tubeMat.opacity = completed ? 0.96 : (isLead ? 0.52 : 0.30);
-        l.glowMat.color.copy(completed ? COLOR_GOLD_GLOW : COLOR_CYAN);
-        l.glowMat.opacity = completed ? 0.32 : (isLead ? 0.14 : 0.06);
-        l.dashMat.color.setHex(completed ? 0xffe49c : 0x8cc6ff);
-        l.dashMat.opacity = completed ? 0.92 : (isLead ? 0.58 : 0.28);
+        l.tubeMat.color.copy(completed ? BIJOU_ROSE : BIJOU_PRISM);
+        l.tubeMat.opacity = (completed ? 0.88 : (isLead ? 0.52 : 0.24)) * dim;
+        l.glowMat.color.copy(completed ? BIJOU_LILAC : BIJOU_PRISM);
+        l.glowMat.opacity = (completed ? 0.28 : (isLead ? 0.14 : 0.06)) * dim;
+        l.dashMat.color.setHex(completed ? 0xffd1e6 : 0x9cf0ec);
+        l.dashMat.opacity = (completed ? 0.88 : (isLead ? 0.56 : 0.26)) * dim;
       });
+
+      pMat.opacity = 0.45 * dim;
 
       const nextTargets = getCameraTargetForStage(stageIdx);
       targetLook.copy(nextTargets.lookTarget);
@@ -5299,7 +4840,7 @@ try {
       if(snap){
         currentLook.copy(targetLook);
         currentCamBase.copy(targetCamBase);
-        currentRadarPos.set(waypoints[stageIdx].x, 0.12, waypoints[stageIdx].z);
+        currentScannerPos.copy(waypoints[stageIdx]).add(new THREE.Vector3(0, 0.12, 0));
       }
     }
 
@@ -5311,8 +4852,9 @@ try {
     };
     window.__threeStageDebug = () => ({
       backend: 'webgl-three',
+      theme: 'koseki-bijou-progressive-journey',
       activeIdx,
-      waypoint: CAMPAIGN_WAYPOINTS[activeIdx].name,
+      waypoint: BIJOU_WAYPOINTS[activeIdx].name,
       ready: true
     });
 
@@ -5326,7 +4868,6 @@ try {
 
     const clock = new THREE.Clock();
     const tmpPos = new THREE.Vector3();
-    const tmpTan = new THREE.Vector3();
     const tmpTarget = new THREE.Vector3();
 
     function animate(){
@@ -5335,48 +4876,41 @@ try {
       const dt = Math.min(0.05, clock.getDelta());
       const t = clock.elapsedTime;
 
-      // Rotate island beacons
       waypointNodes.forEach((n, i) => {
-        n.beacon.rotation.y = t * (i === activeIdx ? 1.5 : 0.7) + i;
+        n.gem.rotation.y = t * (i === activeIdx ? 1.5 : 0.7) + i;
         n.core.rotation.y = -t * 1.2;
-        n.beacon.position.y = 1.9 + Math.sin(t * 2.2 + i * 0.8) * 0.25;
-        n.core.position.y = n.beacon.position.y;
+        n.gem.position.y = n.baseGemY + Math.sin(t * 2.1 + i * 0.8) * 0.25;
+        n.core.position.y = n.gem.position.y;
       });
 
-      // Smoothly move radar sweep to active island waypoint
-      currentRadarPos.lerp(
-        tmpTarget.set(waypoints[activeIdx].x, 0.12, waypoints[activeIdx].z),
-        1 - Math.exp(-dt * 4.8)
+      currentScannerPos.lerp(
+        tmpTarget.copy(waypoints[activeIdx]).add(new THREE.Vector3(0, 0.12, 0)),
+        1 - Math.exp(-dt * 4.5)
       );
-      radarGroup.position.copy(currentRadarPos);
-      sweepGroup.rotation.y = -t * 1.45;
-      compassTicks.rotation.y = t * 0.22;
+      scannerGroup.position.copy(currentScannerPos);
+      scannerGroup.rotation.y = t * 0.35;
 
-      // Rising tactical pulse ring
-      const pPhase = (t * 0.7) % 1;
-      pulseRing.position.y = 0.08 + pPhase * 5.4;
-      pulseRing.scale.setScalar(1 + pPhase * 2.6);
-      pulseRingMat.opacity = (1 - pPhase) * 0.82;
+      const isDark = (activeIdx === 0 || activeIdx === 7);
+      const pPhase = (t * 0.65) % 1;
+      pulseRing.position.y = 0.08 + pPhase * 5.2;
+      pulseRing.scale.setScalar(1 + pPhase * 2.4);
+      pulseRingMat.opacity = (1 - pPhase) * (isDark ? 0.78 : 0.42);
 
-      // Animate 3D Task-Force Chevrons flying along the active campaign route
+      // Travel along unlocked Advent ascent path
       const spanLegs = Math.max(1, activeIdx);
-      taskForceChevrons.forEach(ch => {
-        const prog = ((t * 0.28 + ch.offset * spanLegs) % spanLegs);
+      prismTravelers.forEach(tr => {
+        const prog = ((t * 0.26 + tr.offset * spanLegs) % spanLegs);
         const legIdx = Math.min(spanLegs - 1, Math.floor(prog));
         const legT = prog - legIdx;
         const curve = legCurves[legIdx];
         if(curve){
           curve.getPointAt(legT, tmpPos);
-          curve.getTangentAt(legT, tmpTan);
-          ch.mesh.position.copy(tmpPos);
-          ch.mesh.position.y += 0.35;
-          ch.mesh.lookAt(tmpPos.clone().add(tmpTan));
-          ch.mat.color.setHex(activeIdx === 0 ? 0x8cc6ff : 0xffe394);
-          ch.mat.opacity = activeIdx === 0 ? 0.78 : 0.96;
+          tr.mesh.position.copy(tmpPos);
+          tr.mesh.rotation.y = t * 2.2;
+          tr.mat.opacity = (activeIdx === 0 ? 0.72 : 0.92) * (isDark ? 1.0 : 0.56);
         }
       });
 
-      // Smooth camera flight + subtle mouse parallax
       const camEase = 1 - Math.exp(-dt * 3.8);
       currentCamBase.lerp(targetCamBase, camEase);
       currentLook.lerp(targetLook, camEase);
@@ -5395,16 +4929,10 @@ try {
       rafId = requestAnimationFrame(animate);
     }
     addEventListener('swiss-low-power-change', () => {
-      if(!isPaused() && !rafId){
-        clock.getDelta();
-        rafId = requestAnimationFrame(animate);
-      }
+      if(!isPaused() && !rafId){ clock.getDelta(); rafId = requestAnimationFrame(animate); }
     });
     document.addEventListener('visibilitychange', () => {
-      if(!isPaused() && !rafId){
-        clock.getDelta();
-        rafId = requestAnimationFrame(animate);
-      }
+      if(!isPaused() && !rafId){ clock.getDelta(); rafId = requestAnimationFrame(animate); }
     });
 
     return true;
