@@ -1069,32 +1069,38 @@
   .bar-row .bar-fill.ink{background:currentColor}
   .bar-row .bar-value{font-family:var(--sans);font-weight:700;font-size:max(min(16px,2.222vh),min(1.05vw,1.867vh));text-align:right;font-feature-settings:"tnum"}
 
-  /* ============ 导航 ============ */
-  /* 底部分页导航: 仅保留方块本身,无背景无描边 */
-  #nav{position:fixed;left:50%;bottom:2vh;transform:translateX(-50%);z-index:30;display:flex;gap:10px;padding:0;background:transparent;border:0;transition:background-color .3s ease,padding .3s ease,border-color .3s ease}
-  #nav .dot{width:6px;height:6px;background:rgba(0,0,0,.28);cursor:pointer;transition:all .25s ease;border:0;padding:0;border-radius:0}
-  #nav .dot:hover{background:rgba(0,0,0,.55)}
-  #nav .dot.active{background:var(--accent);width:18px}
-  body.dark-bg #nav .dot{background:rgba(var(--paper-rgb),.32)}
-  body.dark-bg #nav .dot.active{background:var(--accent-ink-inverse)}
-  body.accent-bg #nav .dot{background:rgba(var(--accent-on-rgb),.35)}
-  body.accent-bg #nav .dot.active{background:var(--accent-on)}
-  body.split-bg #nav{bottom:1.5vh;padding:7px 14px;background:rgba(250,250,248,.92);border:1px solid rgba(10,10,10,.14);border-radius:0;backdrop-filter:blur(8px)}
-  body.split-bg #nav .dot{background:rgba(10,10,10,.28)}
-  body.split-bg #nav .dot:hover{background:rgba(10,10,10,.58)}
+  /* ============ 导航 · Pacific Tactical Radar HUD ============ */
+  #nav{position:fixed;left:50%;bottom:2vh;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:6px 14px;background:rgba(243,238,224,.78);border:1px solid rgba(24,54,97,.22);border-radius:0;backdrop-filter:blur(8px);transition:background-color .3s ease,padding .3s ease,border-color .3s ease}
+  #nav .dot{width:7px;height:7px;background:rgba(18,26,36,.26);cursor:pointer;transition:all .25s ease;border:0;padding:0;border-radius:0;position:relative}
+  #nav .dot:hover{background:var(--brass)}
+  #nav .dot.active{background:var(--accent);width:22px;box-shadow:0 0 8px rgba(224,170,62,.35)}
+  #nav .dot.active::after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--brass-bright)}
+  body.dark-bg #nav{background:rgba(11,28,54,.72);border-color:rgba(224,170,62,.32)}
+  body.dark-bg #nav .dot{background:rgba(246,241,228,.3)}
+  body.dark-bg #nav .dot:hover{background:var(--brass-bright)}
+  body.dark-bg #nav .dot.active{background:var(--brass-bright);box-shadow:0 0 10px rgba(224,170,62,.55)}
+  body.dark-bg #nav .dot.active::after{background:#f6f1e4}
+  body.accent-bg #nav{background:rgba(11,28,54,.72);border-color:rgba(224,170,62,.36)}
+  body.accent-bg #nav .dot{background:rgba(246,241,228,.32)}
+  body.accent-bg #nav .dot.active{background:var(--brass-bright)}
+  body.split-bg #nav{bottom:1.5vh;padding:7px 14px;background:rgba(243,238,224,.90);border:1px solid rgba(24,54,97,.26);border-radius:0;backdrop-filter:blur(8px)}
+  body.split-bg #nav .dot{background:rgba(18,26,36,.28)}
+  body.split-bg #nav .dot:hover{background:var(--brass)}
   body.split-bg #nav .dot.active{background:var(--accent)}
 
-  #hint{position:fixed;bottom:2.4vh;right:2.5vw;z-index:30;display:flex;align-items:center;gap:.65em;font-family:var(--mono);font-size:min(14px,1.944vh);letter-spacing:.14em;text-transform:uppercase;opacity:.45;transition:opacity .45s ease}
+  #hint{position:fixed;bottom:2.2vh;right:2.4vw;z-index:30;display:flex;align-items:center;gap:.65em;padding:5px 11px;background:rgba(243,238,224,.76);border:1px solid rgba(24,54,97,.2);backdrop-filter:blur(6px);font-family:var(--mono);font-size:min(13px,1.8vh);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.62;transition:opacity .45s ease,background-color .3s ease,border-color .3s ease}
   #hint.is-idle{opacity:0!important;pointer-events:none}
-  #hint:hover,#hint:focus-within{opacity:.88!important;pointer-events:auto}
+  #hint:hover,#hint:focus-within{opacity:.95!important;pointer-events:auto}
   #hint button{all:unset;display:inline-flex;align-items:center;gap:.42em;cursor:pointer;color:inherit;white-space:nowrap}
-  #hint button:hover,#hint button:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:.3em}
-  #hint .ppt-key{padding:.12em .34em;border:1px solid currentColor;letter-spacing:.06em}
-  #hint .ppt-sep{opacity:.55}
-  body.dark-bg #hint{color:var(--paper);opacity:.45}
-  body.low-power #hint{color:var(--accent-ink);opacity:.72}
-  body.dark-bg.low-power #hint{color:var(--paper);opacity:.72}
-  body.accent-bg #hint,body.accent-bg.low-power #hint{color:var(--accent-on);opacity:.65}
+  #hint button:hover,#hint button:focus-visible{opacity:1;color:var(--brass);text-decoration:underline;text-underline-offset:.3em}
+  #hint .ppt-key{padding:.12em .38em;border:1px solid rgba(24,54,97,.42);letter-spacing:.06em;color:var(--accent);font-weight:600}
+  #hint .ppt-sep{opacity:.45}
+  body.dark-bg #hint{background:rgba(11,28,54,.72);border-color:rgba(224,170,62,.3);color:#f6f1e4;opacity:.68}
+  body.dark-bg #hint .ppt-key{border-color:rgba(224,170,62,.55);color:var(--brass-bright)}
+  body.dark-bg #hint button:hover,#hint.dark-bg button:focus-visible{color:var(--brass-bright)}
+  body.low-power #hint{color:var(--accent-ink);opacity:.78}
+  body.dark-bg.low-power #hint{color:#f6f1e4;opacity:.78}
+  body.accent-bg #hint,body.accent-bg.low-power #hint{background:rgba(11,28,54,.72);border-color:rgba(224,170,62,.34);color:#f6f1e4;opacity:.74}
 
   /* ============ 演讲者模式 ============ */
   body.ppt-audience #hint,body.ppt-audience #nav,
@@ -1102,7 +1108,7 @@
   body.ppt-audience{cursor:none}
   body.ppt-preview{pointer-events:none}body.ppt-preview #deck{transition:none!important}
   body.ppt-presenter>#deck,body.ppt-presenter>#nav,body.ppt-presenter>#hint,
-  body.ppt-presenter>.bg{visibility:hidden}
+  body.ppt-presenter>.bg,body.ppt-presenter>#bg-three{visibility:hidden}
   #ppt-presenter{position:fixed;inset:0;z-index:90;display:none;min-width:0;min-height:0;overflow:hidden;background:#101216;color:#f5f6f7;font-family:Inter,"Noto Sans SC",sans-serif}
   body.ppt-presenter #ppt-presenter{display:grid;grid-template-rows:auto 1fr auto}
   .ppt-presenter-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 24px;border-bottom:1px solid #2b2e35;background:#15181d}
@@ -1156,12 +1162,12 @@
   #overview [data-animate="split-statement"] .half{opacity:1!important;transform:none!important}
   #overview .slide *{animation:none!important;transition:none!important}
 
-  /* 统一卡片样式 token: card-fill (默认灰底 · 中性) + card-ink (反转高对比) + card-accent (单一焦点) */
-  .card-fill{background:#f5f5f4;border:0;color:var(--text-primary)}
-  .card-fill .t-meta{color:#575755}
-  .card-ink{background:var(--ink);border:0;color:var(--paper)}
-  .card-ink .t-meta,.card-ink .t-cat{color:rgba(var(--paper-rgb),.6)}
-  .card-accent{background:var(--accent);border:0;color:var(--accent-on)}
+  /* 统一卡片样式 token: card-fill (Archival Parchment) + card-ink (Naval Ink) + card-accent (Allied Navy) */
+  .card-fill{background:rgba(230,223,204,.88);border:1px solid rgba(18,26,36,.14);color:var(--text-primary)}
+  .card-fill .t-meta{color:var(--text-secondary)}
+  .card-ink{background:var(--ink);border:1px solid rgba(224,170,62,.28);color:var(--paper)}
+  .card-ink .t-meta,.card-ink .t-cat{color:var(--brass-bright)}
+  .card-accent{background:linear-gradient(160deg, rgba(24,54,97,.96) 0%, rgba(11,28,54,.98) 100%);border:1px solid rgba(224,170,62,.35);color:var(--accent-on)}
   .card-accent .t-meta,.card-accent .t-cat{color:var(--accent-on)}
 
   /* ============ 动效 (与原模板一致 + recipe target 预隐藏防闪屏) ============ */
@@ -1220,8 +1226,7 @@
   body.ppt-preview [data-animate="split-statement"] .half{opacity:1!important;transform:none!important}
 
   /* ============================================================
-     ↓↓↓ V2 EXTENSIONS · Canvas Mode + 参考图新类
-     验证效果后沉淀回 template-swiss.html
+     ↓↓↓ V2 EXTENSIONS · Canvas Mode + WWII US Pacific Theater
      ============================================================ */
 
   /* Windows 适配:雅黑没有 ExtraLight 200,中文大字号字重补偿 */
@@ -1233,42 +1238,77 @@
   }
   body.is-win [style*="font-weight:200"]{font-weight:300 !important}
 
-  /* 全屏铺满模式 · 关闭 WebGL · 卡片即页面 */
-  body.canvas-mode{background:var(--paper)}
+  /* 3D Pacific Island-Hopping Theater Canvas */
+  #bg-three{
+    position:fixed;inset:0;width:100vw;height:100vh;
+    z-index:0;display:block;pointer-events:none;
+  }
+  body.low-power #bg-three,
+  body.ppt-preview #bg-three{display:none!important}
+
+  /* 全屏铺满模式 · 透出 Three.js 太平洋战区舞台 */
+  body.canvas-mode{background:#071426}
   body.canvas-mode canvas.bg{display:none !important}
-  body.canvas-mode .slide{background:var(--paper);padding:0;align-items:stretch;justify-content:stretch}
-  body.canvas-mode .slide.hero{background:var(--paper)}
+  body.canvas-mode .slide{background:transparent;padding:0;align-items:stretch;justify-content:stretch}
+  body.canvas-mode .slide.hero{background:transparent}
+  body.low-power.canvas-mode{background:#0b1c36}
 
   .canvas-card{
     width:100vw;
     height:100vh;
-    background:var(--paper);color:var(--ink);
+    background:rgba(243,238,224,.88);
+    backdrop-filter:blur(2px);
+    color:var(--ink);
     padding:5.6vh 5vw 4.4vh;
     display:flex;flex-direction:column;
     position:relative;overflow:hidden;
     box-shadow:none;
     border-radius:0;
   }
-  .slide.dark .canvas-card{background:var(--ink);color:var(--paper)}
-  .slide.accent .canvas-card{background:var(--accent);color:var(--accent-on)}
-  .slide.grey .canvas-card{background:var(--grey-1);color:var(--ink)}
-  .slide.split .canvas-card{padding:0;flex-direction:row}
+  /* Tactical corner ticks & subtle archival chart hairline framing */
+  .canvas-card::before{
+    content:"";position:absolute;inset:2.2vh 2vw;pointer-events:none;z-index:0;
+    background:
+      linear-gradient(var(--brass), var(--brass)) top left / 18px 2px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) top left / 2px 18px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) top right / 18px 2px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) top right / 2px 18px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) bottom left / 18px 2px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) bottom left / 2px 18px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) bottom right / 18px 2px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) bottom right / 2px 18px no-repeat;
+    opacity:.68;
+  }
+  .slide.dark .canvas-card{background:rgba(18,26,36,.90);color:var(--paper)}
+  .slide.accent .canvas-card{background:rgba(15,34,64,.82);color:#f6f1e4;backdrop-filter:blur(2px)}
+  .slide.accent .canvas-card::before{
+    background:
+      linear-gradient(var(--brass-bright), var(--brass-bright)) top left / 22px 2px no-repeat,
+      linear-gradient(var(--brass-bright), var(--brass-bright)) top left / 2px 22px no-repeat,
+      linear-gradient(var(--brass-bright), var(--brass-bright)) top right / 22px 2px no-repeat,
+      linear-gradient(var(--brass-bright), var(--brass-bright)) top right / 2px 22px no-repeat,
+      linear-gradient(var(--brass-bright), var(--brass-bright)) bottom left / 22px 2px no-repeat,
+      linear-gradient(var(--brass-bright), var(--brass-bright)) bottom left / 2px 22px no-repeat,
+      linear-gradient(var(--brass-bright), var(--brass-bright)) bottom right / 22px 2px no-repeat,
+      linear-gradient(var(--brass-bright), var(--brass-bright)) bottom right / 2px 22px no-repeat;
+    opacity:.85;
+  }
+  .slide.grey .canvas-card{background:rgba(230,223,204,.88);color:var(--ink)}
+  .slide.split .canvas-card{padding:0;flex-direction:row;background:transparent;backdrop-filter:none}
+  .slide.split .canvas-card::before{opacity:.42}
 
-  /* ============ ASCII 点阵呼吸场 · IKB 封面/封底专用 ============
-     用法:在 .canvas-card(或 split .half.b-accent)内首位插入 <canvas class="ascii-bg" aria-hidden="true">.
-     动画由本文件底部的 ASCII IIFE 自动启动,所有 canvas.ascii-bg 都会被扫到.
-     其他内容靠 .canvas-card > *:not(.ascii-bg){z-index:1} 自动浮在上层. */
+  /* ============ ASCII 点阵呼吸场 · Pacific Command Cover/Closing ============ */
   canvas.ascii-bg{
     position:absolute;inset:0;width:100%;height:100%;
     pointer-events:none;z-index:0;
-    mix-blend-mode:screen;opacity:.45;
+    mix-blend-mode:screen;opacity:.24;
     -webkit-mask-image:radial-gradient(ellipse 90% 85% at 72% 50%, rgba(0,0,0,.95) 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.22) 100%);
             mask-image:radial-gradient(ellipse 90% 85% at 72% 50%, rgba(0,0,0,.95) 0%, rgba(0,0,0,.45) 60%, rgba(0,0,0,.22) 100%);
   }
   .canvas-card > *:not(.ascii-bg){position:relative;z-index:1}
-  .slide.accent .canvas-card .chrome-min{color:rgba(var(--accent-on-rgb),.82)}
-  .slide.accent .canvas-card .t-meta{color:rgba(var(--accent-on-rgb),.8)}
-  .split-half > .half.b-accent .chrome-min{color:rgba(var(--accent-on-rgb),.82)}
+  .slide.accent .canvas-card .chrome-min{color:rgba(246,241,228,.84);border-bottom:1px solid rgba(224,170,62,.28);padding-bottom:1.2vh}
+  .slide.accent .canvas-card .t-meta{color:rgba(246,241,228,.82)}
+  .split-half > .half.b-accent .chrome-min{color:rgba(246,241,228,.84);border-bottom:1px solid rgba(224,170,62,.28);padding-bottom:1.2vh}
 
   /* 编号目录页 · 超大数字 + 国家名风格 — 越大越细 */
   .num-mega{
@@ -1761,11 +1801,11 @@
 
   /* 半屏 statement (参考图 7) */
   .split-half{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;align-items:stretch}
-  .split-half > .half{padding:5vh 3.4vw;display:flex;flex-direction:column;min-width:0}
-  .split-half > .half.r-border{border-left:1px solid rgba(127,127,127,.22)}
-  .split-half > .half.b-grey{background:var(--grey-1)}
-  .split-half > .half.b-accent{background:var(--accent);color:var(--accent-on)}
-  .split-half > .half.b-ink{background:var(--ink);color:var(--paper)}
+  .split-half > .half{padding:5vh 3.4vw;display:flex;flex-direction:column;min-width:0;background:rgba(243,238,224,.90);backdrop-filter:blur(2px)}
+  .split-half > .half.r-border{border-left:1px solid rgba(18,26,36,.18)}
+  .split-half > .half.b-grey{background:rgba(230,223,204,.90)}
+  .split-half > .half.b-accent{background:rgba(15,34,64,.86);color:#f6f1e4;backdrop-filter:blur(2px);border-right:1px solid rgba(224,170,62,.32)}
+  .split-half > .half.b-ink{background:rgba(18,26,36,.92);color:var(--paper)}
 
   /* 极简页眉 — t-meta 风格 (Carbon productive label-01) */
   .canvas-card .chrome-min{
@@ -1775,6 +1815,8 @@
     color:var(--text-helper);
     flex:0 0 auto;
     margin-bottom:var(--sp-9);   /* 48px */
+    border-bottom:1px solid rgba(24,54,97,.16);
+    padding-bottom:1.1vh;
   }
   .canvas-card .chrome-min.tight{margin-bottom:var(--sp-7)}   /* 32px */
   .canvas-card .chrome-min .l, .canvas-card .chrome-min .r{
@@ -1794,47 +1836,59 @@
     .grid-12{grid-template-columns:repeat(6,1fr)}
   }
 
-  /* ============ 品牌主题 · Telkom Blue (#355397 -> #2b4fa9 Swiss) ============ */
+  /* ============ 品牌主题 · WWII US Pacific Command / Archival Map ============ */
   [data-theme="brand"]{
-    --paper:#fafaf8;--paper-2:#f5f5f4;--ink:#0a0a0a;--muted:#737373;
-    --grey-1:#f5f5f4;--grey-2:#d4d4d2;--grey-3:#737373;
-    --accent:#2b4fa9;--accent-on:#ffffff;--accent-ink:#2b4fa9;
-    --accent-bright:#5c86e5;--accent-deep:#072179;--accent-display:#2b4fa9;
-    --accent-ink-inverse:#8cb1ff;--accent-soft:#dbe2ee;
-    --text-primary:#0a0a0a;--text-body:#252524;--text-secondary:#525252;
-    --text-helper:#737373;--text-placeholder:#a3a3a3;--text-on-color:#ffffff;
-    --line-strong:#a3a3a3;--line:#d4d4d2;--line-subtle:#e0e0e0;
-    --ink-rgb:10,10,10;--paper-rgb:250,250,248;--accent-rgb:43,79,169;
-    --accent-on-rgb:255,255,255;--accent-on-text:#ffffff;--accent-on-text-rgb:255,255,255;
+    --paper:#f3eee0;--paper-2:#e7e0ce;--ink:#121a24;--muted:#4b5666;
+    --grey-1:#e6dfcc;--grey-2:#c6bda6;--grey-3:#635c4d;
+    --accent:#183661;--accent-on:#f6f1e4;--accent-ink:#183661;
+    --accent-bright:#3d6cb0;--accent-deep:#0b1c36;--accent-display:#183661;
+    --accent-ink-inverse:#e0aa3e;--accent-soft:#d9dfea;
+    --brass:#c9922c;--brass-bright:#e0aa3e;--brass-rgb:201,146,44;
+    --text-primary:#121a24;--text-body:#1c2633;--text-secondary:#354152;
+    --text-helper:#4b5666;--text-placeholder:#7a725e;--text-on-color:#f6f1e4;
+    --line-strong:#8d846f;--line:#c6bda6;--line-subtle:#d6ceb9;
+    --ink-rgb:18,26,36;--paper-rgb:243,238,224;--accent-rgb:24,54,97;
+    --accent-on-rgb:246,241,228;--accent-on-text:#f6f1e4;--accent-on-text-rgb:246,241,228;
     color-scheme:light;
   }
 
-  /* ============ Progress Bar + Upgraded UI Polish & Micro-Interactions ============ */
+  /* Tactical Signal Brass Accents on Key Structural Elements */
+  .t-cat.accent{color:var(--accent-ink);position:relative;padding-left:14px}
+  .t-cat.accent::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;background:var(--brass)}
+  .tl-node.accent .dot{background:var(--brass);box-shadow:0 0 0 4px rgba(201,146,44,.22)}
+  .stack-block.b-accent{background:linear-gradient(165deg, rgba(24,54,97,.97) 0%, rgba(11,28,54,.98) 100%);color:var(--accent-on);border-top:3px solid var(--brass-bright)}
+  .stack-block.b-ink{background:var(--ink);color:var(--paper);border-top:3px solid var(--brass)}
+  .stack-block.b-grey{background:rgba(230,223,204,.88);color:var(--ink);border-top:3px solid var(--accent)}
+  .callout{border-left:4px solid var(--brass);background:rgba(230,223,204,.88)}
+
+  /* ============ Progress Bar + Tactical Radar HUD Polish ============ */
   #progress-bar{
     position:fixed;top:0;left:0;height:3px;width:12.5%;
-    background:var(--accent);z-index:45;
+    background:linear-gradient(90deg, var(--accent) 0%, var(--brass) 100%);
+    box-shadow:0 0 10px rgba(201,146,44,.42);
+    z-index:45;
     transition:width .65s cubic-bezier(.22,1,.36,1),background-color .4s ease;
     pointer-events:none;
   }
-  body.accent-bg #progress-bar{background:var(--accent-on)}
-  body.split-bg #progress-bar{background:linear-gradient(to right, rgba(255,255,255,.88) 0%, rgba(255,255,255,.88) 50%, var(--accent) 50%, var(--accent) 100%)}
+  body.accent-bg #progress-bar{background:linear-gradient(90deg, rgba(246,241,228,.85) 0%, var(--brass-bright) 100%);box-shadow:0 0 12px rgba(224,170,62,.6)}
+  body.split-bg #progress-bar{background:linear-gradient(to right, var(--brass-bright) 0%, var(--brass-bright) 50%, var(--accent) 50%, var(--accent) 100%)}
   body.low-power #progress-bar{transition:none!important}
 
   .photo-slot{
     position:relative;overflow:hidden;
-    border:1px solid rgba(var(--accent-rgb),.28);
+    border:1px solid rgba(var(--accent-rgb),.32);
     background:var(--grey-1);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:1vh;text-align:center;padding:2vh 1.6vw;
     transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .35s ease;
   }
-  .photo-slot:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .photo-slot:hover{transform:translateY(-3px);border-color:var(--brass)}
   .slide.accent .photo-slot{
-    background:rgba(255,255,255,.1);
-    border-color:rgba(255,255,255,.35);
+    background:rgba(11,28,54,.55);
+    border-color:rgba(224,170,62,.45);
     color:var(--accent-on);
   }
-  .slide.accent .photo-slot:hover{border-color:#ffffff;background:rgba(255,255,255,.16)}
+  .slide.accent .photo-slot:hover{border-color:var(--brass-bright);background:rgba(11,28,54,.72)}
   .photo-slot img{
     position:absolute;inset:0;width:100%;height:100%;
     object-fit:cover;object-position:center 35%;display:block;
@@ -1842,12 +1896,12 @@
   }
   .photo-slot:hover img{transform:scale(1.04)}
   .photo-slot.portrait-cover{
-    background:#071638;
-    border:1px solid rgba(255,255,255,.28);
+    background:#0b1c36;
+    border:1px solid rgba(224,170,62,.45);
   }
   .photo-slot.portrait-cover::after{
     content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(circle at 50% 35%, transparent 54%, rgba(7,22,56,.42) 100%);
+    background:radial-gradient(circle at 50% 35%, transparent 54%, rgba(11,28,54,.46) 100%);
   }
   .photo-slot.portrait-cover img{
     object-position:center 15%;
@@ -1858,7 +1912,7 @@
   .photo-slot.contain-well img{object-fit:contain;object-position:center center}
   .photo-slot.contain-well:hover img{transform:none}
   .photo-slot .slot-corner{
-    position:absolute;width:12px;height:12px;border-color:currentColor;border-style:solid;opacity:.55;pointer-events:none;
+    position:absolute;width:12px;height:12px;border-color:var(--brass-bright);border-style:solid;opacity:.75;pointer-events:none;
     transition:transform .35s ease,opacity .35s ease;
   }
   .photo-slot:hover .slot-corner{opacity:1}
@@ -1874,18 +1928,18 @@
 
   .wave-bg-svg,
   .canvas-card > .wave-bg-svg{
-    position:absolute!important;pointer-events:none;z-index:0!important;opacity:.22;
+    position:absolute!important;pointer-events:none;z-index:0!important;opacity:.16;
   }
-  .slide.accent .wave-bg-svg{opacity:.24}
+  .slide.accent .wave-bg-svg{opacity:.18}
   .wave-bg-svg path{
     fill:none;stroke:currentColor;stroke-width:1.1;
   }
 
   .pulse-dot{
-    display:inline-block;width:7px;height:7px;background:var(--accent);
+    display:inline-block;width:7px;height:7px;background:var(--brass);
     animation:pulseSquare 2.2s infinite ease-in-out;
   }
-  .slide.accent .pulse-dot{background:var(--accent-on)}
+  .slide.accent .pulse-dot{background:var(--brass-bright)}
   @keyframes pulseSquare{
     0%,100%{transform:scale(1);opacity:1}
     50%{transform:scale(1.45);opacity:.45}
@@ -1924,6 +1978,7 @@
   })();
 </script>
 
+<canvas id="bg-three" aria-hidden="true"></canvas>
 <canvas id="bg-grid" class="bg"></canvas>
 <div id="progress-bar" aria-hidden="true"></div>
 <div id="hint" role="toolbar" aria-label="Kontrol cepat">
@@ -2888,6 +2943,7 @@ function go(n,opts={}){
       if(window.__currentSlideIndex === targetIdx) window.__playSlide(targetIdx);
     }, 180);
   }
+  window.__setThreeStage?.(idx);
   window.__pptPresenter?.onSlideChange(idx);
   if(!opts.force){lock=true;setTimeout(()=>lock=false,620);}
 }
@@ -2896,7 +2952,7 @@ function go(n,opts={}){
 let overviewOn=false;
 const ov=document.createElement('div');
 ov.id='overview';
-ov.style.cssText='position:fixed;inset:0;z-index:100;background:rgba(250,250,248,.96);backdrop-filter:blur(12px);display:none;overflow-y:auto;padding:4vh 4vw';
+ov.style.cssText='position:fixed;inset:0;z-index:100;background:rgba(243,238,224,.96);backdrop-filter:blur(12px);display:none;overflow-y:auto;padding:4vh 4vw';
 document.body.appendChild(ov);
 
 function buildOverview(){
@@ -2905,9 +2961,9 @@ function buildOverview(){
   grid.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:2vh 1.6vw;max-width:90vw;margin:0 auto';
   slides.forEach((s,i)=>{
     const card=document.createElement('div');
-    card.style.cssText='cursor:pointer;overflow:hidden;border:2px solid '+(i===idx?'var(--accent)':'rgba(0,0,0,.12)')+';transition:border-color .2s';
-    card.onmouseenter=()=>card.style.borderColor='rgba(0,0,0,.4)';
-    card.onmouseleave=()=>card.style.borderColor=i===idx?'var(--accent)':'rgba(0,0,0,.12)';
+    card.style.cssText='cursor:pointer;overflow:hidden;border:2px solid '+(i===idx?'var(--brass)':'rgba(18,26,36,.16)')+';transition:border-color .2s';
+    card.onmouseenter=()=>card.style.borderColor='var(--accent)';
+    card.onmouseleave=()=>card.style.borderColor=i===idx?'var(--brass)':'rgba(18,26,36,.16)';
     const wrap=document.createElement('div');
     const isDark = s.classList.contains('dark') || s.classList.contains('accent');
     wrap.style.cssText='width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;pointer-events:none;background:'+(isDark?'var(--ink)':'var(--paper)');
@@ -4276,6 +4332,498 @@ if(motion){
 
   playSlide(window.__currentSlideIndex || 0);
 }
+</script>
+
+<script type="module">
+/* =============== Three.js 3D WWII Pacific Island-Hopping Campaign Stage =============== */
+let THREE;
+try {
+  THREE = await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js');
+  window.THREE = THREE;
+} catch(e) {
+  console.warn('[bg-three] Three.js CDN failed, falling back to 2D Pacific tactical radar', e);
+}
+
+(function(){
+  const canvas = document.getElementById('bg-three');
+  if(!canvas) return;
+
+  let activeIdx = Math.max(0, Math.min(7, Number(window.__currentSlideIndex) || 0));
+  let mouseX = 0, mouseY = 0;
+  let rafId = 0;
+  let isPaused = () => Boolean(window.__lowPowerMode || document.body.classList.contains('ppt-preview') || document.hidden);
+
+  addEventListener('mousemove', e => {
+    mouseX = (e.clientX / Math.max(1, innerWidth) - 0.5) * 2;
+    mouseY = (e.clientY / Math.max(1, innerHeight) - 0.5) * 2;
+  }, { passive: true });
+
+  // 8 progressive island-hopping campaign waypoints ascending SW -> NE
+  const WAYPOINT_COORDS = [
+    [-25, 1.3,  34],
+    [-16, 2.0,  23],
+    [ -7, 2.8,  12],
+    [  2, 3.6,   2],
+    [ 10, 4.5,  -8],
+    [ 17, 5.5, -19],
+    [ 23, 6.6, -30],
+    [ 29, 7.8, -41],
+  ];
+
+  function initFallback2D(){
+    const ctx = canvas.getContext('2d');
+    if(!ctx) return;
+    let camX = WAYPOINT_COORDS[activeIdx][0];
+    let camZ = WAYPOINT_COORDS[activeIdx][2];
+    let startTime = performance.now();
+
+    function resize(){
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(innerWidth * dpr));
+      canvas.height = Math.max(1, Math.round(innerHeight * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    addEventListener('resize', resize, { passive: true });
+
+    function project(wx, wy, wz){
+      const dx = wx - camX + mouseX * 1.8;
+      const dz = wz - camZ - mouseY * 1.2;
+      const sx = innerWidth * 0.56 + dx * 15 - dz * 6;
+      const sy = innerHeight * 0.54 + dz * 8.5 - wy * 18;
+      return [sx, sy];
+    }
+
+    function draw(now){
+      rafId = 0;
+      if(isPaused()) return;
+      const t = (now - startTime) * 0.001;
+      const target = WAYPOINT_COORDS[activeIdx];
+      camX += (target[0] - camX) * 0.055;
+      camZ += (target[2] - camZ) * 0.055;
+
+      const w = innerWidth, h = innerHeight;
+      ctx.fillStyle = '#071426';
+      ctx.fillRect(0, 0, w, h);
+
+      // Bathymetric perspective grid
+      ctx.strokeStyle = 'rgba(28, 74, 122, 0.36)';
+      ctx.lineWidth = 1;
+      for(let gx = -60; gx <= 60; gx += 6){
+        const p1 = project(gx, 0, -60), p2 = project(gx, 0, 60);
+        ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+      }
+      for(let gz = -60; gz <= 60; gz += 6){
+        const p1 = project(-60, 0, gz), p2 = project(60, 0, gz);
+        ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke();
+      }
+
+      // Trajectory arcs
+      for(let i = 0; i < WAYPOINT_COORDS.length - 1; i++){
+        const a = WAYPOINT_COORDS[i], b = WAYPOINT_COORDS[i + 1];
+        const pA = project(a[0], a[1], a[2]);
+        const pB = project(b[0], b[1], b[2]);
+        const pM = project((a[0] + b[0]) * 0.5, Math.max(a[1], b[1]) + 3.2, (a[2] + b[2]) * 0.5);
+        ctx.strokeStyle = i < activeIdx ? 'rgba(224, 170, 62, 0.88)' : 'rgba(76, 132, 200, 0.42)';
+        ctx.lineWidth = i < activeIdx ? 2.2 : 1.4;
+        ctx.beginPath(); ctx.moveTo(pA[0], pA[1]); ctx.quadraticCurveTo(pM[0], pM[1], pB[0], pB[1]); ctx.stroke();
+      }
+
+      // Waypoints & active radar sweep
+      WAYPOINT_COORDS.forEach((wp, i) => {
+        const [x, y] = project(wp[0], wp[1], wp[2]);
+        const reached = i <= activeIdx;
+        const isCurr = i === activeIdx;
+        ctx.strokeStyle = reached ? '#e0aa3e' : '#4c84c8';
+        ctx.fillStyle = reached ? '#e0aa3e' : '#4c84c8';
+        ctx.lineWidth = isCurr ? 2 : 1.2;
+        ctx.beginPath(); ctx.arc(x, y, isCurr ? 28 : 14, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, isCurr ? 5 : 3.5, 0, Math.PI * 2); ctx.fill();
+        if(isCurr){
+          const ang = t * 1.4;
+          ctx.fillStyle = 'rgba(224, 170, 62, 0.22)';
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.arc(x, y, 56, ang, ang + 0.9); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = 'rgba(224, 170, 62, 0.65)';
+          ctx.beginPath(); ctx.arc(x, y, 56, 0, Math.PI * 2); ctx.stroke();
+        }
+      });
+
+      rafId = requestAnimationFrame(draw);
+    }
+
+    window.__setThreeStage = function(idx){
+      activeIdx = Math.max(0, Math.min(7, Number(idx) || 0));
+    };
+    window.__threeStageDebug = () => ({ backend: '2d-fallback', activeIdx, ready: true });
+    if(!isPaused()) rafId = requestAnimationFrame(draw);
+    addEventListener('swiss-low-power-change', () => {
+      if(!isPaused() && !rafId) rafId = requestAnimationFrame(draw);
+    });
+  }
+
+  function initThree(){
+    if(!THREE || !THREE.WebGLRenderer) return false;
+    let renderer;
+    try{
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'low-power'
+      });
+    } catch(e){
+      return false;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(innerWidth, innerHeight, false);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x071426);
+    scene.fog = new THREE.FogExp2(0x071426, 0.0135);
+
+    const camera = new THREE.PerspectiveCamera(44, innerWidth / Math.max(1, innerHeight), 0.1, 260);
+    const waypoints = WAYPOINT_COORDS.map(c => new THREE.Vector3(c[0], c[1], c[2]));
+
+    // ---- 1. Bathymetric Ocean Grid & Seamount Terrain Mesh ----
+    const seaGeo = new THREE.PlaneGeometry(170, 190, 72, 80);
+    seaGeo.rotateX(-Math.PI / 2);
+    const seaPos = seaGeo.attributes.position;
+    const baseSeaY = new Float32Array(seaPos.count);
+
+    for(let i = 0; i < seaPos.count; i++){
+      const vx = seaPos.getX(i);
+      const vz = seaPos.getZ(i);
+      let ridge = 0;
+      for(let w = 0; w < waypoints.length; w++){
+        const wp = waypoints[w];
+        const d2 = (vx - wp.x) * (vx - wp.x) + (vz - wp.z) * (vz - wp.z);
+        ridge += Math.exp(-d2 / 55) * (wp.y * 0.72 + 1.1);
+      }
+      const seabed = Math.sin(vx * 0.09) * Math.cos(vz * 0.08) * 0.65;
+      baseSeaY[i] = seabed + ridge - 0.6;
+      seaPos.setY(i, baseSeaY[i]);
+    }
+    seaGeo.computeVertexNormals();
+
+    const seaFillMat = new THREE.MeshBasicMaterial({
+      color: 0x0b1f3b,
+      transparent: true,
+      opacity: 0.76,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1
+    });
+    const seaFill = new THREE.Mesh(seaGeo, seaFillMat);
+    scene.add(seaFill);
+
+    const seaWireMat = new THREE.MeshBasicMaterial({
+      color: 0x1c4a7a,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.56
+    });
+    const seaWire = new THREE.Mesh(seaGeo, seaWireMat);
+    seaWire.position.y = 0.04;
+    scene.add(seaWire);
+
+    const tacticalGrid = new THREE.GridHelper(170, 34, 0x24558a, 0x102544);
+    tacticalGrid.position.y = -0.35;
+    tacticalGrid.material.transparent = true;
+    tacticalGrid.material.opacity = 0.42;
+    scene.add(tacticalGrid);
+
+    // ---- 2. 8 Progressive Campaign Waypoints (Islands / Command Beacons) ----
+    const COLOR_GOLD = new THREE.Color(0xe0aa3e);
+    const COLOR_CYAN = new THREE.Color(0x4c84c8);
+    const COLOR_ISLAND_DONE = new THREE.Color(0xc9922c);
+    const COLOR_ISLAND_NEXT = new THREE.Color(0x1c4a7a);
+
+    const waypointNodes = [];
+    waypoints.forEach((wp, i) => {
+      const group = new THREE.Group();
+      group.position.copy(wp);
+
+      // Low-poly island mass
+      const islandGeo = new THREE.ConeGeometry(2.8, 2.2, 7, 1, true);
+      const islandMat = new THREE.MeshBasicMaterial({
+        color: i <= activeIdx ? COLOR_ISLAND_DONE : COLOR_ISLAND_NEXT,
+        wireframe: true,
+        transparent: true,
+        opacity: i <= activeIdx ? 0.72 : 0.45
+      });
+      const island = new THREE.Mesh(islandGeo, islandMat);
+      island.position.y = -0.6;
+      island.rotation.y = i * 0.7;
+      group.add(island);
+
+      // Topographic contour ring at sea level
+      const ringGeo = new THREE.RingGeometry(3.2, 3.38, 32);
+      ringGeo.rotateX(-Math.PI / 2);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: i <= activeIdx ? COLOR_GOLD : COLOR_CYAN,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: i <= activeIdx ? 0.85 : 0.4
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.position.y = -1.2;
+      group.add(ring);
+
+      // Floating command beacon diamond
+      const beaconGeo = new THREE.OctahedronGeometry(0.68, 0);
+      const beaconMat = new THREE.MeshBasicMaterial({
+        color: i <= activeIdx ? COLOR_GOLD : COLOR_CYAN,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.95
+      });
+      const beacon = new THREE.Mesh(beaconGeo, beaconMat);
+      beacon.position.y = 1.45;
+      group.add(beacon);
+
+      const coreGeo = new THREE.OctahedronGeometry(0.32, 0);
+      const coreMat = new THREE.MeshBasicMaterial({
+        color: i <= activeIdx ? COLOR_GOLD : COLOR_CYAN,
+        transparent: true,
+        opacity: 0.9
+      });
+      const core = new THREE.Mesh(coreGeo, coreMat);
+      core.position.y = 1.45;
+      group.add(core);
+
+      scene.add(group);
+      waypointNodes.push({ group, island, islandMat, ring, ringMat, beacon, beaconMat, core, coreMat });
+    });
+
+    // ---- 3. 3D Trajectory Arcs between Waypoints ----
+    const legLines = [];
+    const legCurves = [];
+    for(let i = 0; i < waypoints.length - 1; i++){
+      const start = waypoints[i];
+      const end = waypoints[i + 1];
+      const mid = start.clone().lerp(end, 0.5);
+      mid.y += 3.6;
+      const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+      legCurves.push(curve);
+
+      const pts = curve.getPoints(36);
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: i < activeIdx ? COLOR_GOLD : COLOR_CYAN,
+        transparent: true,
+        opacity: i < activeIdx ? 0.92 : 0.42
+      });
+      const line = new THREE.Line(lineGeo, lineMat);
+      scene.add(line);
+      legLines.push({ line, mat: lineMat });
+    }
+
+    // Traveling convoy signal pulse along completed legs
+    const convoyMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.28, 12, 12),
+      new THREE.MeshBasicMaterial({ color: 0xf6d37a, transparent: true, opacity: 0.95 })
+    );
+    scene.add(convoyMesh);
+
+    // ---- 4. Active Stage Radar Sweep & Compass Rings ----
+    const radarGroup = new THREE.Group();
+    radarGroup.position.copy(waypoints[activeIdx]);
+    scene.add(radarGroup);
+
+    const outerCompassGeo = new THREE.RingGeometry(5.2, 5.38, 48);
+    outerCompassGeo.rotateX(-Math.PI / 2);
+    const outerCompass = new THREE.Mesh(
+      outerCompassGeo,
+      new THREE.MeshBasicMaterial({ color: 0xe0aa3e, side: THREE.DoubleSide, transparent: true, opacity: 0.72 })
+    );
+    outerCompass.position.y = -0.6;
+    radarGroup.add(outerCompass);
+
+    // Wireframe rotating compass ring with cardinal ticks
+    const tickPts = [];
+    for(let a = 0; a < 16; a++){
+      const ang = (a / 16) * Math.PI * 2;
+      const rIn = a % 4 === 0 ? 4.3 : 4.85;
+      const rOut = 5.65;
+      tickPts.push(new THREE.Vector3(Math.cos(ang) * rIn, -0.58, Math.sin(ang) * rIn));
+      tickPts.push(new THREE.Vector3(Math.cos(ang) * rOut, -0.58, Math.sin(ang) * rOut));
+    }
+    const tickGeo = new THREE.BufferGeometry().setFromPoints(tickPts);
+    const compassTicks = new THREE.LineSegments(
+      tickGeo,
+      new THREE.LineBasicMaterial({ color: 0xe0aa3e, transparent: true, opacity: 0.78 })
+    );
+    radarGroup.add(compassTicks);
+
+    // Rotating radar sweep wedge
+    const sweepGeo = new THREE.CircleGeometry(5.15, 32, 0, Math.PI * 0.34);
+    sweepGeo.rotateX(-Math.PI / 2);
+    const sweepMesh = new THREE.Mesh(
+      sweepGeo,
+      new THREE.MeshBasicMaterial({ color: 0xe0aa3e, side: THREE.DoubleSide, transparent: true, opacity: 0.24 })
+    );
+    sweepMesh.position.y = -0.56;
+    radarGroup.add(sweepMesh);
+
+    // Vertical tactical beacon beam + rising pulse ring
+    const beamGeo = new THREE.CylinderGeometry(0.06, 0.24, 9.5, 12, 1, true);
+    const beamMesh = new THREE.Mesh(
+      beamGeo,
+      new THREE.MeshBasicMaterial({ color: 0xe0aa3e, side: THREE.DoubleSide, transparent: true, opacity: 0.36 })
+    );
+    beamMesh.position.y = 4.2;
+    radarGroup.add(beamMesh);
+
+    const pulseRingGeo = new THREE.RingGeometry(1.2, 1.38, 32);
+    pulseRingGeo.rotateX(-Math.PI / 2);
+    const pulseRingMat = new THREE.MeshBasicMaterial({ color: 0xe0aa3e, side: THREE.DoubleSide, transparent: true, opacity: 0.75 });
+    const pulseRing = new THREE.Mesh(pulseRingGeo, pulseRingMat);
+    radarGroup.add(pulseRing);
+
+    // ---- 5. Smooth Camera Flight State ----
+    function getCameraTargetForStage(stageIdx){
+      const wp = waypoints[stageIdx];
+      const lookTarget = wp.clone().add(new THREE.Vector3(stageIdx === 0 ? -3.5 : 0, 0.8, 0));
+      const camPos = wp.clone().add(new THREE.Vector3(-12 + stageIdx * 0.6, 12.5, 22.5));
+      return { lookTarget, camPos };
+    }
+
+    const initialTargets = getCameraTargetForStage(activeIdx);
+    const currentLook = initialTargets.lookTarget.clone();
+    const targetLook = initialTargets.lookTarget.clone();
+    const currentCamBase = initialTargets.camPos.clone();
+    const targetCamBase = initialTargets.camPos.clone();
+    const currentRadarPos = waypoints[activeIdx].clone();
+
+    function applyStageVisuals(stageIdx){
+      waypointNodes.forEach((n, i) => {
+        const reached = i <= stageIdx;
+        const isCurr = i === stageIdx;
+        n.islandMat.color.copy(reached ? COLOR_ISLAND_DONE : COLOR_ISLAND_NEXT);
+        n.islandMat.opacity = isCurr ? 0.88 : (reached ? 0.68 : 0.42);
+        n.ringMat.color.copy(reached ? COLOR_GOLD : COLOR_CYAN);
+        n.ringMat.opacity = isCurr ? 0.95 : (reached ? 0.75 : 0.38);
+        n.beaconMat.color.copy(reached ? COLOR_GOLD : COLOR_CYAN);
+        n.coreMat.color.copy(reached ? COLOR_GOLD : COLOR_CYAN);
+        const s = isCurr ? 1.28 : 1.0;
+        n.beacon.scale.setScalar(s);
+        n.core.scale.setScalar(s);
+      });
+
+      legLines.forEach((l, i) => {
+        const completed = i < stageIdx;
+        l.mat.color.copy(completed ? COLOR_GOLD : COLOR_CYAN);
+        l.mat.opacity = completed ? 0.92 : 0.36;
+      });
+
+      const nextTargets = getCameraTargetForStage(stageIdx);
+      targetLook.copy(nextTargets.lookTarget);
+      targetCamBase.copy(nextTargets.camPos);
+    }
+
+    applyStageVisuals(activeIdx);
+
+    window.__setThreeStage = function(idx){
+      activeIdx = Math.max(0, Math.min(7, Number(idx) || 0));
+      applyStageVisuals(activeIdx);
+    };
+    window.__threeStageDebug = () => ({ backend: 'webgl-three', activeIdx, ready: true });
+
+    function onResize(){
+      camera.aspect = innerWidth / Math.max(1, innerHeight);
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(innerWidth, innerHeight, false);
+    }
+    addEventListener('resize', onResize, { passive: true });
+
+    const clock = new THREE.Clock();
+    function animate(){
+      rafId = 0;
+      if(isPaused()) return;
+      const dt = Math.min(0.05, clock.getDelta());
+      const t = clock.elapsedTime;
+
+      // Animate bathymetric ocean waves
+      for(let i = 0; i < seaPos.count; i++){
+        const vx = seaPos.getX(i);
+        const vz = seaPos.getZ(i);
+        const wave = Math.sin(vx * 0.14 + t * 0.75) * 0.32 + Math.cos(vz * 0.12 - t * 0.55) * 0.26;
+        seaPos.setY(i, baseSeaY[i] + wave);
+      }
+      seaPos.needsUpdate = true;
+
+      // Rotate beacons & gently bob
+      waypointNodes.forEach((n, i) => {
+        n.beacon.rotation.y = t * (i === activeIdx ? 1.4 : 0.65) + i;
+        n.core.rotation.y = -t * 1.1;
+        n.beacon.position.y = 1.45 + Math.sin(t * 2.0 + i * 0.8) * 0.22;
+        n.core.position.y = n.beacon.position.y;
+      });
+
+      // Smoothly move radar sweep to active stage
+      currentRadarPos.lerp(waypoints[activeIdx], 1 - Math.exp(-dt * 4.5));
+      radarGroup.position.copy(currentRadarPos);
+      sweepMesh.rotation.y = -t * 1.35;
+      compassTicks.rotation.y = t * 0.28;
+
+      // Vertical beacon pulse
+      const pPhase = (t * 0.75) % 1;
+      pulseRing.position.y = -0.6 + pPhase * 5.2;
+      pulseRing.scale.setScalar(1 + pPhase * 1.8);
+      pulseRingMat.opacity = (1 - pPhase) * 0.75;
+
+      // Convoy signal pulse along completed legs (or hovering on stage 0)
+      if(activeIdx > 0){
+        const totalLegs = activeIdx;
+        const progress = ((t * 0.42) % totalLegs);
+        const legIdx = Math.min(totalLegs - 1, Math.floor(progress));
+        const legT = progress - legIdx;
+        convoyMesh.visible = true;
+        legCurves[legIdx].getPoint(legT, convoyMesh.position);
+      } else {
+        convoyMesh.visible = false;
+      }
+
+      // Smooth camera flight + subtle mouse parallax
+      const camEase = 1 - Math.exp(-dt * 3.4);
+      currentCamBase.lerp(targetCamBase, camEase);
+      currentLook.lerp(targetLook, camEase);
+      camera.position.set(
+        currentCamBase.x + mouseX * 1.8,
+        currentCamBase.y - mouseY * 1.1,
+        currentCamBase.z
+      );
+      camera.lookAt(currentLook);
+
+      renderer.render(scene, camera);
+      rafId = requestAnimationFrame(animate);
+    }
+
+    if(!isPaused()){
+      rafId = requestAnimationFrame(animate);
+    }
+    addEventListener('swiss-low-power-change', () => {
+      if(!isPaused() && !rafId){
+        clock.getDelta();
+        rafId = requestAnimationFrame(animate);
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if(!isPaused() && !rafId){
+        clock.getDelta();
+        rafId = requestAnimationFrame(animate);
+      }
+    });
+
+    return true;
+  }
+
+  if(!initThree()){
+    initFallback2D();
+  }
+})();
 </script>
 
 </body>
